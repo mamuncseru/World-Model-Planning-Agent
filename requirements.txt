@@ -1,0 +1,9 @@
+numpy>=1.24
+pyyaml>=6.0
+matplotlib>=3.7
+# only needed for the real `hf` backend (GPU); mock backend and tests need neither
+torch>=2.2
+transformers>=4.40
+huggingface_hub>=0.20
+# optional, only for the anthropic backend
+anthropic>=0.40.0
