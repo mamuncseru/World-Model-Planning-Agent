@@ -35,6 +35,18 @@ Given a situation and one action, you predict the immediate result of that actio
 You are not playing the game and you must not give advice. \
 Reply with a single JSON object and nothing else."""
 
+# Predicting a transition is a short chain of steps -- find the target tile, see
+# what is on it, apply what you know. Forbidding any working, as SYSTEM does,
+# may be handicapping the model at exactly the reasoning the task requires. This
+# variant lets it think first, and the probe measures whether that pays; the
+# parser reads the *last* object carrying an `event`, so the scratch work in
+# between is ignored rather than scored.
+SYSTEM_REASONING = """You are a dynamics model for a text gridworld. \
+Given a situation and one action, you predict the immediate result of that action.
+You are not playing the game and you must not give advice.
+Think it through in at most two short sentences, then give your answer as a \
+single JSON object on the final line."""
+
 LEGEND = """\
 The grid uses (row, col) coordinates. Row increases going south, col increases going east.
 You see a 5x5 window centred on yourself.
@@ -186,8 +198,8 @@ def _situation_without_grid(observation) -> str:
     )
 
 
-def _first_json_object(text: str) -> str | None:
-    """The first complete `{...}` in `text`, matching braces properly.
+def _json_objects(text: str) -> list[str]:
+    """Every complete top-level `{...}` in `text`, matching braces properly.
 
     A non-greedy regex is the obvious approach and is wrong: given
     `{"position": {"row": 2, "col": 3}, ...}` it stops at the first closing
@@ -196,6 +208,7 @@ def _first_json_object(text: str) -> str | None:
     depth is tracked instead, skipping over string literals so a `}` inside a
     value cannot close the object early.
     """
+    out: list[str] = []
     depth = 0
     start = -1
     in_string = False
@@ -219,11 +232,36 @@ def _first_json_object(text: str) -> str | None:
         elif ch == "}":
             depth -= 1
             if depth == 0 and start >= 0:
-                return text[start : i + 1]
-            if depth < 0:  # a stray closing brace; resynchronise
+                out.append(text[start : i + 1])
+                start = -1
+            elif depth < 0:  # a stray closing brace; resynchronise
                 depth = 0
                 start = -1
-    return None
+    return out
+
+
+def _best_json_object(text: str) -> dict | None:
+    """The object most likely to be the model's actual answer.
+
+    When the model is allowed to reason first, its reply typically contains the
+    schema restated mid-thought and the real answer last. Taking the *first*
+    object would score the model's scratch work; taking the last object that
+    actually carries an `event` field takes its conclusion. Falls back to the
+    last parseable object, then the first, so a reply with no `event` anywhere
+    still gets read rather than being written off as unparseable.
+    """
+    parsed = []
+    for blob in _json_objects(text):
+        try:
+            value = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict):
+            parsed.append(value)
+    if not parsed:
+        return None
+    with_event = [p for p in parsed if "event" in p]
+    return with_event[-1] if with_event else parsed[-1]
 
 
 def parse_prediction(text: str, belief: Belief, action: Action) -> Prediction | None:
@@ -234,14 +272,8 @@ def parse_prediction(text: str, belief: Belief, action: Action) -> Prediction | 
     substituting "nothing happens" would hide it inside the accuracy number
     instead of reporting it as the separate `unparseable` rate it deserves.
     """
-    candidate = _first_json_object(text)
-    if candidate is None:
-        return None
-    try:
-        blob = json.loads(candidate)
-    except json.JSONDecodeError:
-        return None
-    if not isinstance(blob, dict):
+    blob = _best_json_object(text)
+    if blob is None:
         return None
 
     position = _coerce_position(blob.get("position"), belief)

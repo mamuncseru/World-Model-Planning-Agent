@@ -88,6 +88,11 @@ class World:
 
     max_steps: int = 60
     view_radius: int = 2
+    # Length of an optimal escape, computed by the generator. Carried on the
+    # world so that "steps to goal" can be reported against the best possible
+    # rather than as a bare count -- 24 steps is excellent on a 22-step world
+    # and poor on a 12-step one, and the bare number cannot tell them apart.
+    optimal_steps: int = 0
 
     def opens(self, key_colour: str) -> str | None:
         """Which door colour this key turns. Hidden from the agent."""

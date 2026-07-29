@@ -39,6 +39,8 @@ for model in "${MODELS[@]}"; do
     --backend hf \
     --models "${model}" \
     --view-styles ${WMP_VIEW_STYLES:-grid} \
+    --reasoning ${WMP_REASONING:-0} \
+    --max-tokens ${WMP_MAX_TOKENS:-128} \
     --worlds 20 \
     --per-event-cap 40 \
     --batch 16 \

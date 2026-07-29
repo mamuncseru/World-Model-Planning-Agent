@@ -238,7 +238,11 @@ def generate(
     if plan is None:
         raise RuntimeError(f"generated an unsolvable world: {world.id}")
     slack = STEP_SLACK[tier] if step_slack is None else step_slack
-    return replace(world, max_steps=max(12, int(round(len(plan) * slack))))
+    return replace(
+        world,
+        max_steps=max(12, int(round(len(plan) * slack))),
+        optimal_steps=len(plan),
+    )
 
 
 def shortest_solution(world: World, max_expansions: int = 400_000) -> list[Action] | None:

@@ -49,7 +49,10 @@ from wmp.envs.generator import shortest_solution
 from wmp.envs.vault import World, initial_state
 from wmp.ledger import CallLedger
 from wmp.world_model import Belief, Prediction, Score, WorldModel, truth_of
+from wmp.world_model.factored import FactoredWorldModel
 from wmp.world_model.naive import NaiveWorldModel, StaticWorldModel
+from wmp.world_model.oracle import OracleRules
+from wmp.world_model.rules import PriorRules, RulePredictor
 
 
 # How many opportunistic-pickup variants of the optimal route to walk. Level 0
@@ -57,6 +60,30 @@ from wmp.world_model.naive import NaiveWorldModel, StaticWorldModel
 # cracked strip is approached under a spread of loads spanning both sides of the
 # limit rather than only the one an optimal agent happens to arrive with.
 HOARD_LEVELS = 4
+
+
+class PerWorldOracleRules(RulePredictor):
+    """Routes each hidden question to the rules of the world it came from.
+
+    The probe mixes samples from 60 worlds across three tiers, each with its own
+    permutation and load limit, so a single-world oracle would be wrong for
+    almost every sample. Beliefs do not carry a world id -- deliberately, since
+    that is not something an agent knows -- so the mapping is stashed alongside
+    the sample and looked up by identity here.
+
+    Probe-only scaffolding. The planner uses the plain per-episode oracle.
+    """
+
+    name = "oracle"
+
+    def __init__(self, by_belief: dict[int, OracleRules]):
+        self.by_belief = by_belief
+
+    def answer(self, items):
+        out = []
+        for belief, query in items:
+            out.extend(self.by_belief[id(belief)].answer([(belief, query)]))
+        return out
 
 
 @dataclass(frozen=True)
@@ -174,18 +201,22 @@ def build_dataset(
     """
     rng = random.Random(seed)
     buckets: dict[str, list[Sample]] = defaultdict(list)
+    oracle_by_belief: dict[int, OracleRules] = {}
 
     for world in worlds:
+        world_rules = OracleRules(world)
         rules = informed_rules(world) if with_rules else ()
         for state, message in collect_states(world, rollouts, rng):
             for action in legal_actions(state):
                 result = transition(state, action)
                 truth = truth_of(state, action, result)
+                belief = Belief(observation=state.observe(message), rules=rules)
+                oracle_by_belief[id(belief)] = world_rules
                 buckets[truth.event].append(
                     Sample(
                         world_id=world.id,
                         tier=world.tier,
-                        belief=Belief(observation=state.observe(message), rules=rules),
+                        belief=belief,
                         action=action,
                         truth=truth,
                     )
@@ -196,7 +227,7 @@ def build_dataset(
         rng.shuffle(samples)
         dataset.extend(samples[:per_event_cap])
     rng.shuffle(dataset)
-    return dataset
+    return dataset, oracle_by_belief
 
 
 def evaluate(model: WorldModel, dataset: list[Sample], batch: int = 16) -> tuple[Score, float]:
@@ -248,6 +279,14 @@ def main() -> int:
         default=["grid"],
         help="how surroundings are shown to the model: grid | relational | coords",
     )
+    parser.add_argument(
+        "--reasoning",
+        nargs="*",
+        type=int,
+        default=[0],
+        help="0 = answer directly, 1 = think briefly first; pass both to compare",
+    )
+    parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, default=Path("runs/probe.json"))
@@ -259,16 +298,21 @@ def main() -> int:
         worlds += [generate(seed=s, tier=tier, family=family) for s in range(args.worlds)]
     print(f"{len(worlds)} worlds across {len(args.tiers)} tiers")
 
-    cold = build_dataset(
+    cold, cold_oracle = build_dataset(
         worlds, per_event_cap=args.per_event_cap, seed=args.seed, with_rules=False
     )
-    warm = build_dataset(
+    warm, _ = build_dataset(
         worlds, per_event_cap=args.per_event_cap, seed=args.seed, with_rules=True
     )
     print(f"{len(cold)} samples; event mix: {dict(Counter(s.truth.event for s in cold))}")
 
     rows: list[tuple[str, Score, float]] = []
-    for name, model in (("static", StaticWorldModel()), ("naive (prior)", NaiveWorldModel())):
+    for name, model in (
+        ("static", StaticWorldModel()),
+        ("naive (prior)", NaiveWorldModel()),
+        ("factored + prior rules", FactoredWorldModel(PriorRules())),
+        ("factored + ORACLE rules", FactoredWorldModel(PerWorldOracleRules(cold_oracle))),
+    ):
         score, elapsed = evaluate(model, cold, args.batch)
         rows.append((name, score, elapsed))
 
@@ -288,14 +332,35 @@ def main() -> int:
             ledger = CallLedger()
             backend = HFBackend(model_id, ledger=ledger)
             short = model_id.split("/")[-1]
+            from wmp.world_model.rules import LLMRules
+
+            for label, data in (("cold", cold), ("informed", warm)):
+                model = FactoredWorldModel(LLMRules(backend))
+                mark = ledger.mark()
+                score, elapsed = evaluate(model, data, args.batch)
+                spend = ledger.since(mark)
+                rows.append((f"{short} [factored/{label}]", score, elapsed))
+                payload["results"][f"{model_id}:factored:{label}"] = {
+                    **score.to_dict(),
+                    "seconds": elapsed,
+                    "ledger": spend.to_dict(),
+                }
+
             for style in args.view_styles:
-                model = LLMWorldModel(backend, view_style=style)
+              for cot in args.reasoning:
+                model = LLMWorldModel(
+                    backend,
+                    view_style=style,
+                    reasoning=bool(cot),
+                    max_tokens=args.max_tokens,
+                )
+                tag = f"{style}+cot" if cot else style
                 for label, data in (("cold", cold), ("informed", warm)):
                     mark = ledger.mark()
                     score, elapsed = evaluate(model, data, args.batch)
                     spend = ledger.since(mark)
-                    rows.append((f"{short} [{style}/{label}]", score, elapsed))
-                    payload["results"][f"{model_id}:{style}:{label}"] = {
+                    rows.append((f"{short} [{tag}/{label}]", score, elapsed))
+                    payload["results"][f"{model_id}:{tag}:{label}"] = {
                         **score.to_dict(),
                         "seconds": elapsed,
                         "ledger": spend.to_dict(),
@@ -305,7 +370,7 @@ def main() -> int:
     else:
         print("\nbackend=mock: only the non-LLM controls are meaningful here.")
 
-    for name, score, elapsed in rows[:2]:
+    for name, score, elapsed in rows[:4]:
         payload["results"][name] = {**score.to_dict(), "seconds": elapsed}
 
     report(rows)

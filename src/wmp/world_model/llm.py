@@ -21,7 +21,7 @@ from ..backends.base import LLMBackend
 from ..envs.base import Action
 from ..ledger import WORLD_MODEL
 from .base import Belief, Prediction, WorldModel
-from .prompts import SYSTEM, build_prompt, parse_prediction
+from .prompts import SYSTEM, SYSTEM_REASONING, build_prompt, parse_prediction
 
 
 class LLMWorldModel(WorldModel):
@@ -34,17 +34,20 @@ class LLMWorldModel(WorldModel):
         max_tokens: int = 128,
         temperature: float = 0.0,
         view_style: str = "grid",
+        reasoning: bool = False,
         name: str | None = None,
     ):
         self.backend = backend
         self.max_tokens = max_tokens
         self.view_style = view_style
+        self.reasoning = reasoning
         # Greedy by default: the planner needs the model's modal belief about
         # the world, and sampling would make the same imagined branch score
         # differently on re-expansion, turning search noise into apparent
         # planning behaviour.
         self.temperature = temperature
-        self.name = name or f"llm:{backend.name}:{view_style}"
+        suffix = f"{view_style}+cot" if reasoning else view_style
+        self.name = name or f"llm:{backend.name}:{suffix}"
         self.unparseable = 0
 
     def predict(self, belief: Belief, action: Action) -> Prediction:
@@ -56,7 +59,7 @@ class LLMWorldModel(WorldModel):
         prompts = [build_prompt(b, a, view_style=self.view_style) for b, a in items]
         completions = self.backend.generate(
             prompts,
-            system=SYSTEM,
+            system=SYSTEM_REASONING if self.reasoning else SYSTEM,
             max_tokens=self.max_tokens,
             temperature=self.temperature,
             stage=WORLD_MODEL,

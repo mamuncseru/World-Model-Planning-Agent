@@ -3,130 +3,255 @@
     "easy-probe/easy/0",
     "easy-probe/easy/1",
     "easy-probe/easy/2",
+    "easy-probe/easy/3",
+    "easy-probe/easy/4",
+    "easy-probe/easy/5",
+    "easy-probe/easy/6",
+    "easy-probe/easy/7",
+    "easy-probe/easy/8",
+    "easy-probe/easy/9",
     "medium-probe/medium/0",
     "medium-probe/medium/1",
     "medium-probe/medium/2",
+    "medium-probe/medium/3",
+    "medium-probe/medium/4",
+    "medium-probe/medium/5",
+    "medium-probe/medium/6",
+    "medium-probe/medium/7",
+    "medium-probe/medium/8",
+    "medium-probe/medium/9",
     "hard-probe/hard/0",
     "hard-probe/hard/1",
-    "hard-probe/hard/2"
+    "hard-probe/hard/2",
+    "hard-probe/hard/3",
+    "hard-probe/hard/4",
+    "hard-probe/hard/5",
+    "hard-probe/hard/6",
+    "hard-probe/hard/7",
+    "hard-probe/hard/8",
+    "hard-probe/hard/9"
   ],
-  "n_samples": 93,
+  "n_samples": 373,
   "event_mix": {
-    "unlock_success": 10,
-    "dropped_key": 10,
-    "escaped": 10,
-    "blocked_door": 10,
-    "moved": 10,
-    "took_key": 10,
-    "unlock_failed": 10,
-    "nothing": 10,
-    "blocked_wall": 10,
-    "collapsed": 3
+    "blocked_door": 40,
+    "nothing": 40,
+    "moved": 40,
+    "blocked_wall": 40,
+    "collapsed": 13,
+    "unlock_failed": 40,
+    "dropped_key": 40,
+    "unlock_success": 40,
+    "took_key": 40,
+    "escaped": 40
   },
   "results": {
     "static": {
-      "n": 93,
-      "position": 0.7526881720430108,
-      "inventory": 0.6344086021505376,
-      "event": 0.10752688172043011,
-      "done": 0.8494623655913979,
-      "exact": 0.10752688172043011,
+      "n": 373,
+      "position": 0.7506702412868632,
+      "inventory": 0.6514745308310992,
+      "event": 0.10723860589812333,
+      "done": 0.8525469168900804,
+      "exact": 0.10455764075067024,
       "unparseable": 0.0,
       "exact_by_event": {
         "blocked_door": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "blocked_wall": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "collapsed": {
-          "n": 3,
+          "n": 13,
           "exact": 0.0
         },
         "dropped_key": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "escaped": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "moved": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "nothing": {
-          "n": 10,
-          "exact": 1.0
+          "n": 40,
+          "exact": 0.975
         },
         "took_key": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "unlock_failed": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         },
         "unlock_success": {
-          "n": 10,
+          "n": 40,
           "exact": 0.0
         }
       },
-      "seconds": 0.0001957416534423828
+      "seconds": 0.00079345703125
     },
     "naive (prior)": {
-      "n": 93,
+      "n": 373,
       "position": 1.0,
-      "inventory": 0.8494623655913979,
-      "event": 0.8709677419354839,
-      "done": 0.956989247311828,
-      "exact": 0.8172043010752689,
+      "inventory": 0.8659517426273459,
+      "event": 0.8927613941018767,
+      "done": 0.9597855227882037,
+      "exact": 0.8257372654155496,
       "unparseable": 0.0,
       "exact_by_event": {
         "blocked_door": {
-          "n": 10,
+          "n": 40,
           "exact": 1.0
         },
         "blocked_wall": {
-          "n": 10,
+          "n": 40,
           "exact": 1.0
         },
         "collapsed": {
-          "n": 3,
+          "n": 13,
           "exact": 0.0
         },
         "dropped_key": {
-          "n": 10,
+          "n": 40,
           "exact": 1.0
         },
         "escaped": {
-          "n": 10,
+          "n": 40,
           "exact": 1.0
         },
         "moved": {
-          "n": 10,
+          "n": 40,
           "exact": 1.0
         },
         "nothing": {
-          "n": 10,
-          "exact": 1.0
+          "n": 40,
+          "exact": 0.975
         },
         "took_key": {
-          "n": 10,
-          "exact": 1.0
+          "n": 40,
+          "exact": 0.975
         },
         "unlock_failed": {
-          "n": 10,
-          "exact": 0.3
+          "n": 40,
+          "exact": 0.275
         },
         "unlock_success": {
-          "n": 10,
-          "exact": 0.3
+          "n": 40,
+          "exact": 0.475
         }
       },
-      "seconds": 0.0002167224884033203
+      "seconds": 0.0008189678192138672
+    },
+    "factored + prior rules": {
+      "n": 373,
+      "position": 1.0,
+      "inventory": 0.8659517426273459,
+      "event": 0.8927613941018767,
+      "done": 0.9597855227882037,
+      "exact": 0.8257372654155496,
+      "unparseable": 0.0,
+      "exact_by_event": {
+        "blocked_door": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "blocked_wall": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "collapsed": {
+          "n": 13,
+          "exact": 0.0
+        },
+        "dropped_key": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "escaped": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "moved": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "nothing": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "took_key": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "unlock_failed": {
+          "n": 40,
+          "exact": 0.275
+        },
+        "unlock_success": {
+          "n": 40,
+          "exact": 0.475
+        }
+      },
+      "seconds": 0.00091552734375
+    },
+    "factored + ORACLE rules": {
+      "n": 373,
+      "position": 1.0,
+      "inventory": 1.0,
+      "event": 1.0,
+      "done": 0.9946380697050938,
+      "exact": 0.9946380697050938,
+      "unparseable": 0.0,
+      "exact_by_event": {
+        "blocked_door": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "blocked_wall": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "collapsed": {
+          "n": 13,
+          "exact": 1.0
+        },
+        "dropped_key": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "escaped": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "moved": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "nothing": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "took_key": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "unlock_failed": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "unlock_success": {
+          "n": 40,
+          "exact": 1.0
+        }
+      },
+      "seconds": 0.0009646415710449219
     }
   }
 }
