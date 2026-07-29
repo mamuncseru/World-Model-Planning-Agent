@@ -24,6 +24,7 @@ from typing import Sequence
 
 from ..envs.base import (
     COLLAPSED,
+    COLOUR_GLYPH,
     DELTA,
     DROP,
     ESCAPED,
@@ -62,6 +63,89 @@ EVENTS: tuple[str, ...] = (
 )
 
 
+# How many recent action->outcome lines a belief carries into the prompt.
+# Long enough to show the last few surprises, short enough that the stable part
+# of the prompt stays stable.
+HISTORY_LIMIT = 8
+
+UNSEEN = "?"
+
+
+@dataclass(frozen=True)
+class MapMemory:
+    """Every tile the agent has ever seen, in absolute coordinates.
+
+    Pure bookkeeping over past observations — it records what was on screen and
+    nothing else, so it leaks none of the hidden rules. It exists because a
+    planner cannot do multi-step lookahead without it: to imagine the *second*
+    step of a plan you need a view centred on where the first step would land,
+    and that view is assembled from what the agent remembers, not from the
+    environment.
+
+    Tiles never seen read as `?`, which is the honest answer and one the model
+    is told to expect. Filling them with `.` instead would be a much more
+    convenient lie, and would have the planner confidently routing through walls
+    it has no evidence about.
+    """
+
+    cells: tuple[tuple[tuple[int, int], str], ...] = ()
+
+    def as_dict(self) -> dict[tuple[int, int], str]:
+        return dict(self.cells)
+
+    def updated(self, observation: Observation) -> "MapMemory":
+        """Fold a new observation's view into the map."""
+        known = self.as_dict()
+        radius = len(observation.view) // 2
+        r0, c0 = observation.position
+        for dr, row in enumerate(observation.view, start=-radius):
+            for dc, glyph in enumerate(row, start=-radius):
+                pos = (r0 + dr, c0 + dc)
+                if glyph == "@":
+                    glyph = self._underfoot(known.get(pos), observation.here)
+                known[pos] = glyph
+        return MapMemory(cells=tuple(sorted(known.items())))
+
+    @staticmethod
+    def _underfoot(prior: str | None, here: str | None) -> str:
+        """What to record for the tile the agent is standing on.
+
+        `@` occludes the centre of the view, so this tile has to be reconstructed
+        rather than read. The agent knows about any *item* under its feet, but
+        the view tells it nothing about the *terrain* it is standing on — so the
+        terrain already in memory is kept.
+
+        Writing plain floor instead is the obvious shortcut and is wrong in a way
+        that only shows up later: an agent that walks onto the exit forgets the
+        exit is there, and a planner routing back to it finds nothing.
+        """
+        if here is not None:
+            return COLOUR_GLYPH[here]
+        if prior is not None and prior not in COLOUR_GLYPH.values():
+            return prior  # remembered terrain: exit, cracked floor, open doorway
+        return "."  # never seen from outside, or an item that has just been taken
+
+    def with_cell(self, pos: tuple[int, int], glyph: str) -> "MapMemory":
+        known = self.as_dict()
+        known[pos] = glyph
+        return MapMemory(cells=tuple(sorted(known.items())))
+
+    def glyph(self, pos: tuple[int, int]) -> str:
+        return self.as_dict().get(pos, UNSEEN)
+
+    def view_at(self, pos: tuple[int, int], radius: int) -> tuple[tuple[str, ...], ...]:
+        """Reconstruct the window the agent would see standing at `pos`."""
+        known = self.as_dict()
+        r0, c0 = pos
+        return tuple(
+            tuple(
+                "@" if (dr, dc) == (0, 0) else known.get((r0 + dr, c0 + dc), UNSEEN)
+                for dc in range(-radius, radius + 1)
+            )
+            for dr in range(-radius, radius + 1)
+        )
+
+
 @dataclass(frozen=True)
 class Belief:
     """Everything the agent legitimately knows, and the only input to a model.
@@ -75,6 +159,7 @@ class Belief:
     observation: Observation
     rules: tuple[str, ...] = ()
     history: tuple[str, ...] = ()
+    map: MapMemory = MapMemory()
 
     @property
     def position(self) -> tuple[int, int]:
@@ -88,6 +173,63 @@ class Belief:
         if rule in self.rules:
             return self
         return replace(self, rules=self.rules + (rule,))
+
+    def observed(self, observation: Observation, note: str | None = None) -> "Belief":
+        """Fold in something that really happened."""
+        history = self.history + (note,) if note else self.history
+        return replace(
+            self,
+            observation=observation,
+            map=self.map.updated(observation),
+            history=history[-HISTORY_LIMIT:],
+        )
+
+    def imagine(self, action: Action, prediction: "Prediction") -> "Belief":
+        """The belief the agent *would* hold if this prediction came true.
+
+        This is what turns a one-step model into a planner: the second step of
+        an imagined plan is predicted from the belief this returns. The view is
+        rebuilt from the map rather than from the environment, so an imagined
+        rollout can only ever use information the agent already had — which is
+        the isolation contract applied to depth as well as to breadth.
+
+        The map is edited to match the imagined event, because the agent's
+        picture of the world would have changed too: a key it imagines taking is
+        no longer on the floor, and a door it imagines opening is no longer shut.
+        Skipping that would let a planner take the same key twice.
+        """
+        remembered = self.map
+        here = self.observation.here
+
+        if prediction.event == TOOK_KEY:
+            remembered = remembered.with_cell(self.position, ".")
+            here = None
+        elif prediction.event == DROPPED_KEY and action.colour:
+            remembered = remembered.with_cell(self.position, COLOUR_GLYPH[action.colour])
+            here = action.colour
+        elif prediction.event == UNLOCK_SUCCESS and action.direction:
+            dr, dc = DELTA[action.direction]
+            remembered = remembered.with_cell((self.position[0] + dr, self.position[1] + dc), "/")
+
+        if prediction.position != self.position:
+            here = None
+            glyph = remembered.glyph(prediction.position)
+            if glyph in COLOUR_GLYPH.values():
+                here = next(c for c, g in COLOUR_GLYPH.items() if g == glyph)
+
+        radius = len(self.observation.view) // 2
+        imagined = Observation(
+            step=self.observation.step + 1,
+            position=prediction.position,
+            inventory=prediction.inventory,
+            view=remembered.view_at(prediction.position, radius),
+            message="",
+            done=prediction.done,
+            outcome="",
+            here=here,
+        )
+        return replace(self, observation=imagined, map=remembered)
+
 
 
 @dataclass(frozen=True)

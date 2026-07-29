@@ -1,0 +1,317 @@
+{
+  "worlds": [
+    "easy-probe/easy/0",
+    "easy-probe/easy/1",
+    "easy-probe/easy/2",
+    "easy-probe/easy/3",
+    "easy-probe/easy/4",
+    "easy-probe/easy/5",
+    "easy-probe/easy/6",
+    "easy-probe/easy/7",
+    "easy-probe/easy/8",
+    "easy-probe/easy/9",
+    "easy-probe/easy/10",
+    "easy-probe/easy/11",
+    "easy-probe/easy/12",
+    "easy-probe/easy/13",
+    "easy-probe/easy/14",
+    "easy-probe/easy/15",
+    "easy-probe/easy/16",
+    "easy-probe/easy/17",
+    "easy-probe/easy/18",
+    "easy-probe/easy/19",
+    "medium-probe/medium/0",
+    "medium-probe/medium/1",
+    "medium-probe/medium/2",
+    "medium-probe/medium/3",
+    "medium-probe/medium/4",
+    "medium-probe/medium/5",
+    "medium-probe/medium/6",
+    "medium-probe/medium/7",
+    "medium-probe/medium/8",
+    "medium-probe/medium/9",
+    "medium-probe/medium/10",
+    "medium-probe/medium/11",
+    "medium-probe/medium/12",
+    "medium-probe/medium/13",
+    "medium-probe/medium/14",
+    "medium-probe/medium/15",
+    "medium-probe/medium/16",
+    "medium-probe/medium/17",
+    "medium-probe/medium/18",
+    "medium-probe/medium/19",
+    "hard-probe/hard/0",
+    "hard-probe/hard/1",
+    "hard-probe/hard/2",
+    "hard-probe/hard/3",
+    "hard-probe/hard/4",
+    "hard-probe/hard/5",
+    "hard-probe/hard/6",
+    "hard-probe/hard/7",
+    "hard-probe/hard/8",
+    "hard-probe/hard/9",
+    "hard-probe/hard/10",
+    "hard-probe/hard/11",
+    "hard-probe/hard/12",
+    "hard-probe/hard/13",
+    "hard-probe/hard/14",
+    "hard-probe/hard/15",
+    "hard-probe/hard/16",
+    "hard-probe/hard/17",
+    "hard-probe/hard/18",
+    "hard-probe/hard/19"
+  ],
+  "n_samples": 377,
+  "event_mix": {
+    "moved": 40,
+    "took_key": 40,
+    "unlock_failed": 40,
+    "escaped": 40,
+    "dropped_key": 40,
+    "blocked_wall": 40,
+    "nothing": 40,
+    "unlock_success": 40,
+    "blocked_door": 40,
+    "collapsed": 17
+  },
+  "results": {
+    "Qwen/Qwen2.5-14B-Instruct:cold": {
+      "n": 377,
+      "position": 0.7214854111405835,
+      "inventory": 0.6445623342175066,
+      "event": 0.4960212201591512,
+      "done": 0.8408488063660478,
+      "exact": 0.246684350132626,
+      "unparseable": 0.0,
+      "exact_by_event": {
+        "blocked_door": {
+          "n": 40,
+          "exact": 0.2
+        },
+        "blocked_wall": {
+          "n": 40,
+          "exact": 0.275
+        },
+        "collapsed": {
+          "n": 17,
+          "exact": 0.0
+        },
+        "dropped_key": {
+          "n": 40,
+          "exact": 0.825
+        },
+        "escaped": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "moved": {
+          "n": 40,
+          "exact": 0.5
+        },
+        "nothing": {
+          "n": 40,
+          "exact": 0.025
+        },
+        "took_key": {
+          "n": 40,
+          "exact": 0.225
+        },
+        "unlock_failed": {
+          "n": 40,
+          "exact": 0.1
+        },
+        "unlock_success": {
+          "n": 40,
+          "exact": 0.175
+        }
+      },
+      "seconds": 139.37610340118408,
+      "ledger": {
+        "calls": 377,
+        "prompt_tokens": 198296,
+        "completion_tokens": 10696,
+        "total_tokens": 208992,
+        "by_stage": {
+          "world_model": {
+            "prompt_tokens": 198296,
+            "completion_tokens": 10696,
+            "total": 208992,
+            "calls": 377
+          }
+        }
+      },
+      "tokens_per_second": 1499.4822993324156
+    },
+    "Qwen/Qwen2.5-14B-Instruct:informed": {
+      "n": 377,
+      "position": 0.7320954907161804,
+      "inventory": 0.8222811671087533,
+      "event": 0.53315649867374,
+      "done": 0.8408488063660478,
+      "exact": 0.35543766578249336,
+      "unparseable": 0.0,
+      "exact_by_event": {
+        "blocked_door": {
+          "n": 40,
+          "exact": 0.175
+        },
+        "blocked_wall": {
+          "n": 40,
+          "exact": 0.3
+        },
+        "collapsed": {
+          "n": 17,
+          "exact": 0.0
+        },
+        "dropped_key": {
+          "n": 40,
+          "exact": 0.8
+        },
+        "escaped": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "moved": {
+          "n": 40,
+          "exact": 0.55
+        },
+        "nothing": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "took_key": {
+          "n": 40,
+          "exact": 0.7
+        },
+        "unlock_failed": {
+          "n": 40,
+          "exact": 0.425
+        },
+        "unlock_success": {
+          "n": 40,
+          "exact": 0.4
+        }
+      },
+      "seconds": 157.2470772266388,
+      "ledger": {
+        "calls": 377,
+        "prompt_tokens": 218857,
+        "completion_tokens": 10758,
+        "total_tokens": 229615,
+        "by_stage": {
+          "world_model": {
+            "prompt_tokens": 218857,
+            "completion_tokens": 10758,
+            "total": 229615,
+            "calls": 377
+          }
+        }
+      },
+      "tokens_per_second": 1460.2179197840223
+    },
+    "static": {
+      "n": 377,
+      "position": 0.7427055702917772,
+      "inventory": 0.6604774535809018,
+      "event": 0.10610079575596817,
+      "done": 0.8408488063660478,
+      "exact": 0.10344827586206896,
+      "unparseable": 0.0,
+      "exact_by_event": {
+        "blocked_door": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "blocked_wall": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "collapsed": {
+          "n": 17,
+          "exact": 0.0
+        },
+        "dropped_key": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "escaped": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "moved": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "nothing": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "took_key": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "unlock_failed": {
+          "n": 40,
+          "exact": 0.0
+        },
+        "unlock_success": {
+          "n": 40,
+          "exact": 0.0
+        }
+      },
+      "seconds": 0.0009021759033203125
+    },
+    "naive (prior)": {
+      "n": 377,
+      "position": 1.0,
+      "inventory": 0.8726790450928382,
+      "event": 0.8673740053050398,
+      "done": 0.946949602122016,
+      "exact": 0.8196286472148541,
+      "unparseable": 0.0,
+      "exact_by_event": {
+        "blocked_door": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "blocked_wall": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "collapsed": {
+          "n": 17,
+          "exact": 0.0
+        },
+        "dropped_key": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "escaped": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "moved": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "nothing": {
+          "n": 40,
+          "exact": 0.975
+        },
+        "took_key": {
+          "n": 40,
+          "exact": 1.0
+        },
+        "unlock_failed": {
+          "n": 40,
+          "exact": 0.4
+        },
+        "unlock_success": {
+          "n": 40,
+          "exact": 0.4
+        }
+      },
+      "seconds": 0.0009846687316894531
+    }
+  }
+}
