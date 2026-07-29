@@ -24,6 +24,45 @@ Every comparison is therefore reported per-episode *and* per-token, against a
 ReAct baseline handed the planner's measured budget. If the planner cannot win
 at equal spend, that is the result.
 
+## What the probe found
+
+Before building a planner, Phase 0b measured whether an LLM can predict this
+world at all — one-step transitions scored against ground truth, 377 stratified
+samples, on an A40. It changed the architecture.
+
+| World model | exact | position | `collapsed` | `unlock_ok` | sec |
+| --- | --- | --- | --- | --- | --- |
+| hard-coded prior (the bar) | 0.820 | 1.000 | 0.00 | 0.40 | 0 |
+| Qwen2.5-7B, monolithic | 0.414 | 0.729 | 0.00 | 0.00 | 59 |
+| Qwen2.5-14B, monolithic, *told the rules* | 0.687 | 0.878 | 1.00 | 0.68 | 146 |
+| **Qwen2.5-7B, factored** | **0.865** | 1.000 | 1.00 | 0.40 | **19** |
+| Qwen2.5-7B, factored, *told the rules* | 0.984 | 1.000 | 1.00 | 0.93 | 18 |
+| *oracle rules (ceiling)* | *0.992* | *1.000* | *1.00* | *1.00* | *0* |
+
+**Every monolithic variant lost to a dozen if-statements**, and the reason was
+not the hidden rules — it was arithmetic. Qwen2.5-7B knew it had *moved* 65% of
+the time but could say *where to* only 17% of the time, and only 23% when the
+prompt handed it the destination coordinate outright. On take and drop it was
+fine (0.85–0.90).
+
+So [the world model was factored](src/wmp/world_model/factored.py): derive in
+code what the observation already determines (where a move lands, what a wall
+blocks, what leaves the inventory), and ask the LLM only what is genuinely
+hidden — *does this key open that door, does the floor hold under this load*.
+The same 7B model then beats the prior, lands near the ceiling once informed,
+and runs 3× faster because it is consulted only for transitions that turn on a
+hidden rule.
+
+The per-event numbers say exactly what is left to learn. Cold, the model is
+already right about `collapsed` (1.00 vs the prior's 0.00) — it knows cracked
+floor is dangerous — and exactly at prior level on unlocks (0.40) — it does not
+know the key mapping and assumes red opens red. **Learning that mapping from
+experience is worth 0.865 → 0.984**, and that is what Phase 5 has to deliver.
+
+The cost, stated plainly: the derivable half is hand-written for this
+environment, so this measures *planning against a model whose hidden rules are
+learned*, not end-to-end dynamics learning from raw text.
+
 ## Two things the code enforces
 
 **The world model may never touch the world.** The planner reasons over a
