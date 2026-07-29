@@ -35,6 +35,7 @@ samples, on an A40. It changed the architecture.
 | hard-coded prior (the bar) | 0.820 | 1.000 | 0.00 | 0.40 | 0 |
 | Qwen2.5-7B, monolithic | 0.414 | 0.729 | 0.00 | 0.00 | 59 |
 | Qwen2.5-14B, monolithic, *told the rules* | 0.687 | 0.878 | 1.00 | 0.68 | 146 |
+| Qwen2.5-14B, factored | 0.844 | 1.000 | 1.00 | 0.30 | 37 |
 | **Qwen2.5-7B, factored** | **0.865** | 1.000 | 1.00 | 0.40 | **19** |
 | Qwen2.5-7B, factored, *told the rules* | 0.984 | 1.000 | 1.00 | 0.93 | 18 |
 | *oracle rules (ceiling)* | *0.992* | *1.000* | *1.00* | *1.00* | *0* |
@@ -58,6 +59,11 @@ already right about `collapsed` (1.00 vs the prior's 0.00) — it knows cracked
 floor is dangerous — and exactly at prior level on unlocks (0.40) — it does not
 know the key mapping and assumes red opens red. **Learning that mapping from
 experience is worth 0.865 → 0.984**, and that is what Phase 5 has to deliver.
+
+Scale stops paying once the question is small: monolithically 14B beats 7B
+everywhere, but factored the ordering reverses and 7B wins at half the wall
+clock. So the operating point is **Qwen2.5-7B-Instruct, factored** — picked on
+measurement rather than on the assumption that bigger is better.
 
 The cost, stated plainly: the derivable half is hand-written for this
 environment, so this measures *planning against a model whose hidden rules are

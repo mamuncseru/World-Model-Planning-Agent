@@ -25,7 +25,7 @@ than a benchmark.
 | --- | --- | --- |
 | Compute | Slurm `gpu` partition, `nedc_012` — 4× A40 48GB, idle, no walltime limit | Same cluster as the sibling TTC project; lets policy and world model sit on separate GPUs |
 | Backend | Mock-first (deterministic, offline) with a real `hf` backend behind one interface; `anthropic` stubbed for when a key exists | No API key on this host, and tests/CI must run with no GPU and no network |
-| World model | **Factored**: exact bookkeeping in code + `Qwen2.5-7B-Instruct` for the two hidden rules. Chosen by Phase 0b measurement, not assumption | Every monolithic LLM variant lost to hard-coded priors, failing at coordinate arithmetic rather than at the rules. Factoring puts the same 7B above the prior, near the ceiling once informed, and 3× faster |
+| World model | **Factored**: exact bookkeeping in code + `Qwen2.5-7B-Instruct` for the two hidden rules. Chosen by Phase 0b measurement — 7B beats 14B here, at half the wall clock | Every monolithic LLM variant lost to hard-coded priors, failing at coordinate arithmetic rather than at the rules. Factoring puts the same 7B above the prior, near the ceiling once informed, and 3× faster |
 | Environment | **Custom text gridworld** (`vault`), not TextWorld/ALFWorld | Stock benchmarks either have no irreversible mistakes (so lookahead can't pay) or confound dynamics-learning with parser difficulty. See "Why not a stock benchmark" below |
 | Output format | Constrained JSON from the dynamics model, parsed and validated | A world model whose predictions can't be mechanically compared to reality can't be scored, and can't detect its own surprises |
 | Accounting | Every LLM call and token charged to one shared `CallLedger` | Same contract as the sibling project. A planner that self-reports its own cost can flatter itself |
@@ -209,6 +209,8 @@ could reach.
 | Qwen2.5-7B, relational, cold | 0.414 | 0.729 | 0.653 | 0.00 | 0.00 | 59 |
 | Qwen2.5-14B, coords, cold | 0.578 | 0.873 | 0.748 | 1.00 | 0.03 | 129 |
 | Qwen2.5-14B, coords, informed | 0.687 | 0.878 | 0.782 | 1.00 | 0.68 | 146 |
+| Qwen2.5-14B, factored, cold | 0.844 | 1.000 | 0.894 | 1.00 | 0.30 | 37 |
+| Qwen2.5-14B, factored, informed | 0.958 | 1.000 | 0.966 | 1.00 | 0.84 | 36 |
 | **Qwen2.5-7B, factored, cold** | **0.865** | 1.000 | 0.912 | 1.00 | 0.40 | **19** |
 | **Qwen2.5-7B, factored, informed** | **0.984** | 1.000 | 0.992 | 1.00 | 0.93 | **18** |
 
@@ -245,6 +247,19 @@ So the remaining gap is a single, sharply-defined thing: **learning the key
 mapping from experience is worth 0.865 → 0.984**, and that is precisely what
 Phase 5 has to deliver. A vaguer result would have left "improve the world
 model" as the next step; this one names the quantity.
+
+**4. Scale stops paying once the question is small.** Monolithically, 14B beat
+7B on every variant — 0.578 against 0.369 on the `coords` view. Factored, the
+ordering reverses: 7B reaches 0.865 / 0.984 where 14B manages 0.844 / 0.958, at
+half the wall clock. The two models fail differently under the derangement, and
+in a way that shows what "cold" accuracy is really measuring: 14B is *better* at
+predicting a failed unlock (0.60 vs 0.40) and *worse* at a successful one (0.00
+vs 0.40), because it leans toward "this key does not fit". That bias is right
+more often than not — under a derangement most guesses do fail — so it buys a
+cheap edge cold and costs real accuracy on the unlocks that actually matter.
+
+**Qwen2.5-7B-Instruct in the factored model is therefore the operating point**,
+picked on measurement rather than on the assumption that bigger is better.
 
 ### What this costs, stated plainly
 
