@@ -135,6 +135,11 @@ class Observation:
     message: str
     done: bool
     outcome: str = RUNNING
+    # What is lying on the agent's own tile. The `@` glyph occludes the centre
+    # of the view, so without this the agent cannot tell whether `take` would do
+    # anything — and a world model would mispredict `take` for a reason that has
+    # nothing to do with the dynamics under study.
+    here: str | None = None
 
     @property
     def escaped(self) -> bool:
@@ -144,9 +149,11 @@ class Observation:
         """The canonical text form, and the only one the LLM ever sees."""
         grid = "\n".join("".join(row) for row in self.view)
         inv = ", ".join(f"{c} key" for c in self.inventory) if self.inventory else "empty"
+        underfoot = f"a {self.here} key" if self.here else "nothing"
         return (
             f"Step {self.step}. You are at (row={self.position[0]}, col={self.position[1]}).\n"
             f"Carrying: {inv}\n"
+            f"On your tile: {underfoot}\n"
             f"View (you are '@' at the centre):\n{grid}\n"
             f"{self.message}"
         )
@@ -157,6 +164,7 @@ class Observation:
             "position": list(self.position),
             "inventory": list(self.inventory),
             "view": ["".join(r) for r in self.view],
+            "here": self.here,
             "message": self.message,
             "done": self.done,
             "outcome": self.outcome,

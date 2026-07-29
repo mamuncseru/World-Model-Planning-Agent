@@ -158,6 +158,7 @@ class VaultState(State):
             message=message,
             done=self.done,
             outcome=self.outcome,
+            here=self.item_at(self.pos),
         )
 
     def key(self) -> tuple:
