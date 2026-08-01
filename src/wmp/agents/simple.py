@@ -15,40 +15,32 @@ import random
 from typing import Sequence
 
 from ..envs.base import MOVE, Action, Observation
-from ..envs.vault import World, legal_actions
-from .base import Agent
+from .base import Agent, agent_actions
 
 
 class RandomAgent(Agent):
-    """Uniform over the actions that are well-formed from what it can see."""
+    """Uniform over the actions that are well-formed from what it can see.
+
+    Note it chooses from `agent_actions`, not the environment's `legal_actions`:
+    even the floor agent has to play by the observation-only rule, or the floor
+    is measured under conditions no real agent gets.
+    """
 
     name = "random"
 
-    def __init__(self, world: World, seed: int = 0):
-        # The world is used only to rebuild the *visible* action set; the agent
-        # never reads its hidden fields. Keeping the reference here rather than
-        # threading a state through is the pragmatic choice for a floor agent.
-        self._world = world
+    def __init__(self, seed: int = 0):
         self._rng = random.Random(seed)
         self._observation: Observation | None = None
-        self._state = None
 
     def reset(self, observation: Observation) -> None:
-        from ..envs.vault import initial_state
-
         self._observation = observation
-        self._state = initial_state(self._world)
 
     def act(self) -> Action:
-        options = legal_actions(self._state) if self._state is not None else []
+        options = agent_actions(self._observation) if self._observation else []
         return self._rng.choice(options) if options else Action(MOVE, direction="north")
 
     def observe(self, action: Action, observation: Observation) -> None:
-        from ..envs.vault import transition
-
         self._observation = observation
-        if self._state is not None and not self._state.done:
-            self._state = transition(self._state, action).state
 
 
 class ScriptedAgent(Agent):

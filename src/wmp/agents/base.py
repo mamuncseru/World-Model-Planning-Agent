@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from ..envs.base import (
     COLLAPSED,
     DELTA,
+    DIRECTIONS,
     DROP,
     ESCAPED,
     MOVE,
@@ -29,6 +30,7 @@ from ..envs.base import (
     UNLOCK,
     Action,
     Observation,
+    dedupe_actions,
 )
 from ..world_model.base import (
     BLOCKED_DOOR,
@@ -49,6 +51,36 @@ def _glyph_toward(observation: Observation, direction: str) -> str:
     centre = len(view) // 2
     dr, dc = DELTA[direction]
     return view[centre + dr][centre + dc]
+
+
+def agent_actions(observation: Observation) -> list[Action]:
+    """The actions worth considering, derived from the observation alone.
+
+    Deliberately a separate function from the environment's `legal_actions`,
+    which reads full state. An agent that called that one would be choosing from
+    a menu built with knowledge it does not have — a small leak that would be
+    invisible in results and would quietly flatter every agent equally.
+
+    "Worth considering" means well-formed and not obviously pointless: only
+    colours actually carried are offered for `drop` and `unlock`, and `unlock`
+    only toward a tile that looks like a locked door. It does **not** filter out
+    actions that will fail — finding out which key fits is the agent's job.
+    """
+    actions = [Action(MOVE, direction=d) for d in DIRECTIONS]
+
+    if observation.here is not None:
+        actions.append(Action(TAKE))
+
+    held = sorted(set(observation.inventory))
+    actions.extend(Action(DROP, colour=colour) for colour in held)
+
+    for direction in DIRECTIONS:
+        glyph = _glyph_toward(observation, direction)
+        if glyph.isupper() and glyph not in ("#", "E"):
+            actions.extend(
+                Action(UNLOCK, direction=direction, colour=colour) for colour in held
+            )
+    return dedupe_actions(actions)
 
 
 def observed_event(before: Observation, action: Action, after: Observation) -> str:

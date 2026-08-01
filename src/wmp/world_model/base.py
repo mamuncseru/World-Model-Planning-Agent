@@ -160,6 +160,17 @@ class Belief:
     rules: tuple[str, ...] = ()
     history: tuple[str, ...] = ()
     map: MapMemory = MapMemory()
+    # Every key colour the agent has held at any point. Monotone on purpose: a
+    # planner needs to value *acquiring* keys without also punishing itself for
+    # putting one down, and the cracked strip on `hard` can only be crossed by
+    # putting keys down. Counting keys currently held does both at once and
+    # deadlocks the planner one tile short of the hazard.
+    #
+    # It has to be non-farmable too. A plain counter lets drop-then-take pay
+    # out forever; counting distinct tiles harvested merely moves the exploit to
+    # dropping on a fresh tile. Distinct colours cannot be manufactured by any
+    # sequence of actions, so there is nothing to farm.
+    colours_ever_held: frozenset = frozenset()
 
     @property
     def position(self) -> tuple[int, int]:
@@ -182,6 +193,7 @@ class Belief:
             observation=observation,
             map=self.map.updated(observation),
             history=history[-HISTORY_LIMIT:],
+            colours_ever_held=self.colours_ever_held | set(observation.inventory),
         )
 
     def imagine(self, action: Action, prediction: "Prediction") -> "Belief":
@@ -228,7 +240,12 @@ class Belief:
             outcome="",
             here=here,
         )
-        return replace(self, observation=imagined, map=remembered)
+        return replace(
+            self,
+            observation=imagined,
+            map=remembered,
+            colours_ever_held=self.colours_ever_held | set(prediction.inventory),
+        )
 
 
 
@@ -293,6 +310,20 @@ class WorldModel(ABC):
         and one that is unusable.
         """
         return [self.predict(b, a) for b, a in items]
+
+    def useful_keys(self, belief: "Belief", door_colours: set) -> set:
+        """Which carried key colours this model believes open a known door.
+
+        A planner needs this to choose *which* key to shed. Dropping is otherwise
+        colour-blind, and the payoff for having kept the right one sits further
+        ahead than any affordable horizon — so an agent crossing a hazard it can
+        only survive light will reliably arrive at the last door holding the
+        wrong key, having done everything else perfectly.
+
+        The default answer is "all of them", which is the honest reply from a
+        model with no opinion. Models that do have one override this.
+        """
+        return set(belief.observation.inventory)
 
 
 # --- ground truth and scoring ------------------------------------------------

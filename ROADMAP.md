@@ -302,7 +302,45 @@ overlap. The seed ranges are fixed in code so the split cannot drift.
 
 ## Known limitations
 
-*(Written from results, not hopes. Populated as phases land.)*
+*(Written from results, not hopes.)*
+
+- **The derivable half of the world model is hand-written for this
+  environment.** The project measures planning against a model whose *hidden
+  rules* are learned, not end-to-end dynamics learning from raw text. Phase 0b
+  is the justification and the monolithic numbers are reported alongside.
+- **The planner's navigation heuristic is hand-written too**, and it turned out
+  to be the hard part. It is shared unchanged by every planner variant, so
+  comparisons between world models are still like-for-like — but it means a
+  planner failure is not necessarily a world-model failure, which is exactly why
+  the oracle row exists.
+- **`hard` is not solved even with a perfect world model** (see below). Until
+  that gap closes, `hard` cannot carry a claim about planning versus reacting.
+
+## Planner status (Phase 4, in progress)
+
+Success rate on 12 val worlds per tier, beam 5, horizon 4:
+
+| Tier | planner + oracle rules | planner + prior rules | random |
+| --- | --- | --- | --- |
+| `easy` | 0.92 | 0.92 | 0.00 |
+| `medium` | **1.00** | 0.00 | 0.00 |
+| `hard` | 0.17 | 0.00 | 0.00 |
+
+`medium` is the result the project is after in miniature: identical planner,
+identical navigation, and the only difference is what the model believes about
+the key mapping — 1.00 against 0.00. `easy` behaves as the negative control
+should, with oracle and prior identical because on that tier the prior is right.
+
+`hard` is not working yet, and the cause is understood well enough to state:
+with a perfect model the agent still times out. A horizon sweep settles what it
+is *not* — success was 0.08 at horizon 4, 6, and 8 alike, so the search is not
+short-sighted, and doubling the beam moved it only to 0.17. The remaining
+failures are the value function losing its gradient rather than the search
+failing to look far enough. Four separate deadlocks have been found and fixed
+this way (goal thrash, drop-retake loops, an unreachable-goal exploit, and a
+tile classified as a key never also counting as a doorway), each found by
+tracing a failing episode rather than by tuning weights, and each is recorded in
+a comment where it happened.
 
 ## Layout
 

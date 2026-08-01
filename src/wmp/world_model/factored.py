@@ -98,6 +98,17 @@ class FactoredWorldModel(WorldModel):
 
         return [p for p in settled if p is not None]
 
+    def useful_keys(self, belief: Belief, door_colours: set) -> set:
+        held = sorted(set(belief.observation.inventory))
+        doors = sorted(door_colours)
+        if not held or not doors:
+            return set()
+        pairs = [(k, d) for k in held for d in doors]
+        answers = self.rules.answer(
+            [(belief, UnlockQuery(key_colour=k, door_colour=d)) for k, d in pairs]
+        )
+        return {k for (k, _), answer in zip(pairs, answers) if getattr(answer, "fits", False)}
+
     # --- the derivable half --------------------------------------------------
 
     def _derive(self, belief: Belief, action: Action):

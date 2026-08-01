@@ -209,7 +209,7 @@ def test_run_suite_plays_worlds_in_the_given_order():
 def test_the_random_agent_is_a_floor_not_a_contender():
     world = build("hard")
     results = [
-        run_episode(Vault(world), RandomAgent(world, seed=s), world) for s in range(10)
+        run_episode(Vault(world), RandomAgent(seed=s), world) for s in range(10)
     ]
     assert summarise(results)["success_rate"] < 0.2
 
