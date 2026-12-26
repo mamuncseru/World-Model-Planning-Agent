@@ -1,0 +1,95 @@
+site_name: World Model Planning Agent
+site_description: >-
+  An LLM used as a learned dynamics model for receding-horizon planning in a
+  partially observable text gridworld, benchmarked at matched compute.
+site_url: https://mamuncseru.github.io/World-Model-Planning-Agent/
+repo_url: https://github.com/mamuncseru/World-Model-Planning-Agent
+repo_name: mamuncseru/World-Model-Planning-Agent
+edit_uri: ""
+copyright: Research project · work in progress
+
+theme:
+  name: material
+  custom_dir: overrides
+  palette:
+    - scheme: default
+      primary: light blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: light blue
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mamuncseru/World-Model-Planning-Agent
+  generator: false
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - End-to-End Guide: end-to-end.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - "01 · Meet the vault domain": tutorials/vault-domain.md
+      - "02 · Running the world-model probe": tutorials/world-model-probe.md
+      - "03 · Planning in imagination": tutorials/planning-in-imagination.md
+      - "04 · Learning rules from experience": tutorials/rule-memory.md
+  - Concepts: concepts.md
+  - Guides:
+      - Adding a rule predictor: guides/new-predictor.md
+      - Running on a GPU cluster: guides/cluster.md
+  - Results: results.md
+  - Roadmap: roadmap.md
+  - Source ↗: https://github.com/mamuncseru/World-Model-Planning-Agent

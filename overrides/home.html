@@ -1,0 +1,237 @@
+{% extends "main.html" %}
+
+{% block content %}
+<style>
+  /* Landing page only: let the sections run edge to edge. */
+  .md-content__inner { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .md-content__inner::before { display: none; }
+  .md-main__inner.md-grid { margin-top: 0 !important; max-width: 100% !important; }
+  .md-content { max-width: 100% !important; }
+</style>
+
+{# ══════════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-hero">
+  <div class="ag-hero__inner">
+    <div>
+      <span class="ag-badge">Research benchmark</span>
+      <span class="ag-badge ag-badge--wip">Work in progress</span>
+      <h1>Plan in imagination,<br><em>pay for every rollout.</em></h1>
+      <p class="ag-hero__sub">
+        An LLM serves as a learned dynamics model inside a receding-horizon beam
+        planner. Before it acts, it simulates candidate sequences, scores their
+        outcomes, and updates a cross-episode rule memory when reality
+        contradicts a prediction — measured against reactive baselines at
+        matched compute.
+      </p>
+      <div class="ag-hero__actions">
+        <a href="getting-started/" class="ag-btn ag-btn--primary">Get started →</a>
+        <a href="results/" class="ag-btn ag-btn--outline">See the results</a>
+      </div>
+    </div>
+    <div class="ag-hero__code">
+      <div class="ag-window">
+        <div class="ag-window__bar">
+          <span class="ag-window__dot"></span><span class="ag-window__dot"></span><span class="ag-window__dot"></span>
+          <span class="ag-window__title">python bench/probe.py · 377 stratified transitions (A40)</span>
+        </div>
+<pre><span class="cm"># one-step transition accuracy vs. ground truth</span>
+<span class="kw">model                     exact   pos  collap  unlock   sec</span>
+hand-coded prior          <span class="num">0.820</span>  1.00    0.00    0.40     0
+<span class="lo">Qwen2.5-7B   monolithic   <span class="bad">0.414</span>  0.73    0.00    0.00    59</span>Qwen2.5-14B  mono (told)  <span class="bad">0.687</span>  0.88    1.00    0.68   146
+Qwen2.5-14B  factored     <span class="num">0.844</span>  1.00    1.00    0.30    37
+<span class="hl">Qwen2.5-7B   factored     <span class="ok">0.865</span>  1.00    1.00    0.40    19</span><span class="hl">Qwen2.5-7B   fact (told)  <span class="ok">0.984</span>  1.00    1.00    0.93    18</span>oracle rules (ceiling)*   0.992  1.00    1.00    1.00     0
+
+<span class="cm"># every monolithic model lost to a dozen if-statements.</span>
+<span class="cm"># factoring flipped the result and made 7B beat 14B.</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   THE QUESTION
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">The question</div>
+    <h2>Is an LLM world model accurate enough to earn its inference budget?</h2>
+    <div class="ag-question">
+      Is an LLM's prediction of a text environment accurate enough to plan
+      against — and is the ~10–50× extra inference the planner spends worth more
+      than handing that same budget to a reactive agent?
+    </div>
+    <p class="ag-section__desc">
+      Lookahead always beats reacting when the model is perfect and rollouts are
+      free. Neither holds. The <code>vault</code> gridworld is built around
+      irreversible floor collapse, consumed keys, and a hidden colour
+      derangement shared across a world family — so learning and lookahead both
+      have something real to buy, and every gain is billed per-token against a
+      compute-matched baseline.
+    </p>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   DESIGN PRINCIPLES
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section ag-section--alt">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">Design principles</div>
+    <h2>Honest isolation, accounting, and structure</h2>
+    <p class="ag-section__desc">
+      A world-model result is only as trustworthy as its controls. These are
+      enforced by the test suite and the runtime, not by convention.
+    </p>
+    <div class="ag-grid">
+      <div class="ag-card">
+        <div class="ag-card__icon">🔒</div>
+        <h3>Strict isolation</h3>
+        <p>No world model may import <code>Vault</code> or <code>transition()</code>.
+          <code>tests/test_world_model.py</code> parses the AST import graph and
+          fails if one does. Only <code>oracle.py</code> is exempt, to measure
+          the ceiling.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-card__icon">🧾</div>
+        <h3>Shared cost ledger</h3>
+        <p>No agent self-reports its compute. Every backend bills calls and
+          tokens directly to one <code>CallLedger</code> by stage
+          (<code>world_model</code>, <code>policy</code>, <code>value</code>,
+          <code>revision</code>).</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-card__icon">🧩</div>
+        <h3>Factored dynamics</h3>
+        <p>Code derives what the observation already determines (movement,
+          walls, inventory). The LLM answers only the two hidden binary
+          questions: unlocks and cracked-floor load.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-card__icon">🧭</div>
+        <h3>Matched-length tiers</h3>
+        <p>Optimal path length is flat across <code>easy</code>,
+          <code>medium</code> and <code>hard</code> (median 21–22 steps), so
+          tier gaps isolate hidden rules rather than walking distance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   FINDINGS
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">What the numbers say</div>
+    <h2>The probe killed the monolithic model before a planner was built</h2>
+    <p class="ag-section__desc">
+      Phase 0b (377 stratified transitions on an A40) and Phase 4 (12 validation
+      worlds per tier). Full tables and charts are on the
+      <a href="results/">results page</a>.
+    </p>
+    <div class="ag-grid">
+      <div class="ag-card">
+        <div class="ag-stat">0.414 <small>→ 0.865</small></div>
+        <h3>Factoring beats the prior</h3>
+        <p><code>Qwen2.5-7B</code> jumped from 0.414 monolithic to 0.865
+          factored — clearing the 0.820 hard-coded prior while cutting LLM calls
+          from 377 to 97 and running 3× faster.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-stat">0.865 <small>→ 0.984</small></div>
+        <h3>Exact headroom for learning</h3>
+        <p>Cold, factored 7B already gets <code>collapsed</code> right (1.00)
+          and sits at prior level on unlocks (0.40). Telling it the key mapping
+          lifts exact match to 0.984, near the 0.992 ceiling.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-stat">1.00 <small>vs. 0.00</small></div>
+        <h3>Beliefs decide medium tier</h3>
+        <p>With identical navigation (beam 5, horizon 4), oracle rules solve
+          12/12 <code>medium</code> validation worlds while prior rules solve
+          0/12. Both tie at 0.92 on the <code>easy</code> control.</p>
+      </div>
+      <div class="ag-card">
+        <div class="ag-stat">0.17 <small>on hard</small></div>
+        <h3>Open bottleneck on hard</h3>
+        <p>Even with oracle rules, <code>hard</code> stalls at 0.17 across
+          horizons 4, 6 and 8 (0.25 at beam 10). The bottleneck is the value
+          function, not search depth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   TUTORIALS
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section ag-section--alt">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">Learn by doing</div>
+    <h2>Tutorials</h2>
+    <p class="ag-section__desc">Every tutorial runs on a laptop CPU with no GPU or model download required.</p>
+    <div class="ag-grid">
+      <a href="tutorials/vault-domain/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 01</div><h3>Meet the vault domain</h3></div>
+        <div class="ag-tut__body">
+          <p>Generate a hard-tier vault, inspect its hidden derangement and
+            cracked strip, and compare the exact solver against a random floor.</p>
+          <div class="ag-tags"><span class="ag-tag">Environment</span><span class="ag-tag">CPU</span><span class="ag-tag">10 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+      <a href="tutorials/world-model-probe/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 02</div><h3>Running the world-model probe</h3></div>
+        <div class="ag-tut__body">
+          <p>Run the Phase 0b transition probe offline on the mock controls, and
+            read the per-event breakdown that motivated factoring.</p>
+          <div class="ag-tags"><span class="ag-tag">Probe</span><span class="ag-tag">CPU / GPU</span><span class="ag-tag">15 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+      <a href="tutorials/planning-in-imagination/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 03</div><h3>Planning in imagination</h3></div>
+        <div class="ag-tut__body">
+          <p>Run <code>PlannerAgent</code> with prior vs. oracle rules on the
+            same <code>medium</code> vault and inspect expansions and outcomes.</p>
+          <div class="ag-tags"><span class="ag-tag">Planner</span><span class="ag-tag">CPU</span><span class="ag-tag">15 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+      <a href="tutorials/rule-memory/" class="ag-tut">
+        <div class="ag-tut__head"><div class="ag-tut__num">Tutorial 04</div><h3>Learning rules from experience</h3></div>
+        <div class="ag-tut__body">
+          <p>See how <code>RuleMemory</code> and <code>MemoryRules</code> record
+            real unlock and floor outcomes and short-circuit the fallback model.</p>
+          <div class="ag-tags"><span class="ag-tag">Learning</span><span class="ag-tag">CPU</span><span class="ag-tag">15 min</span></div>
+          <span class="ag-tut__link">Read tutorial →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════
+   QUICK START
+══════════════════════════════════════════════════════════════ #}
+<section class="ag-section">
+  <div class="ag-section__inner">
+    <div class="ag-section__label">Quick start</div>
+    <h2>From clone to first probe table in two minutes</h2>
+    <p class="ag-section__desc">The environment, exact solver, planner, rule memory and 89 tests need no GPU and no network.</p>
+    <div class="ag-steps">
+      <div class="ag-step"><div class="ag-step__num">01</div><h4>Clone</h4>
+        <p><code>git clone https://github.com/mamuncseru/World-Model-Planning-Agent</code></p></div>
+      <div class="ag-step"><div class="ag-step__num">02</div><h4>Install</h4>
+        <p><code>pip install -r requirements.txt</code></p></div>
+      <div class="ag-step"><div class="ag-step__num">03</div><h4>Verify</h4>
+        <p><code>pytest</code>, 89 tests including the AST isolation contract</p></div>
+      <div class="ag-step"><div class="ag-step__num">04</div><h4>Run the probe</h4>
+        <p><code>python bench/probe.py --backend mock --worlds 4</code></p></div>
+    </div>
+    <a href="getting-started/" class="ag-btn ag-btn--primary">Read the full guide →</a>
+  </div>
+</section>
+{% endblock %}
