@@ -1,0 +1,48 @@
+{
+ "tier": "hard",
+ "n_worlds": 12,
+ "rows": [
+  {
+   "beam": 5,
+   "horizon": 4,
+   "success_rate": 0.16666666666666666,
+   "expansions": 6534.916666666667,
+   "seconds": 2.7219595909118652
+  },
+  {
+   "beam": 5,
+   "horizon": 6,
+   "success_rate": 0.16666666666666666,
+   "expansions": 10808.916666666666,
+   "seconds": 4.442377805709839
+  },
+  {
+   "beam": 5,
+   "horizon": 8,
+   "success_rate": 0.16666666666666666,
+   "expansions": 15024.583333333334,
+   "seconds": 6.1320507526397705
+  },
+  {
+   "beam": 10,
+   "horizon": 4,
+   "success_rate": 0.25,
+   "expansions": 9696.333333333334,
+   "seconds": 4.2025768756866455
+  },
+  {
+   "beam": 10,
+   "horizon": 6,
+   "success_rate": 0.25,
+   "expansions": 18308.416666666668,
+   "seconds": 7.5330774784088135
+  },
+  {
+   "beam": 10,
+   "horizon": 8,
+   "success_rate": 0.25,
+   "expansions": 26092.0,
+   "seconds": 10.622308254241943
+  }
+ ]
+}

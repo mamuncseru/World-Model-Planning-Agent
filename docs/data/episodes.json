@@ -1,0 +1,4744 @@
+[
+ {
+  "label": "Planner with a correct world model",
+  "note": "Sheds keys before the cracked strip, keeps the one that opens the last door, and walks out.",
+  "tier": "hard",
+  "outcome": "escaped",
+  "steps": 30,
+  "optimal_steps": 22,
+  "max_steps": 88,
+  "world": {
+   "height": 5,
+   "width": 16,
+   "grid": [
+    "################",
+    "#p.b.#..~.#...E#",
+    "#...g#..~.#....#",
+    "#...yP..~.R....#",
+    "################"
+   ],
+   "exit": [
+    1,
+    14
+   ],
+   "doors": [
+    [
+     [
+      3,
+      5
+     ],
+     "purple"
+    ],
+    [
+     [
+      3,
+      10
+     ],
+     "red"
+    ]
+   ],
+   "cracked": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "key_to_door": {
+    "red": "yellow",
+    "green": "blue",
+    "blue": "purple",
+    "yellow": "red",
+    "purple": "green"
+   },
+   "load_limit": 2,
+   "keys_consumed": true
+  },
+  "frames": [
+   {
+    "step": 0,
+    "action": null,
+    "pos": [
+     2,
+     1
+    ],
+    "inventory": [],
+    "message": "You are in the vault. Find the exit.",
+    "items": [
+     [
+      [
+       1,
+       1
+      ],
+      "purple"
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 1,
+    "action": "move north",
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       1,
+       1
+      ],
+      "purple"
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 2,
+    "action": "take",
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "You pick up the purple key.",
+    "items": [
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 3,
+    "action": "move east",
+    "pos": [
+     1,
+     2
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 4,
+    "action": "move east",
+    "pos": [
+     1,
+     3
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 5,
+    "action": "take",
+    "pos": [
+     1,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You pick up the blue key.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 6,
+    "action": "move south",
+    "pos": [
+     2,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 7,
+    "action": "move south",
+    "pos": [
+     3,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 8,
+    "action": "move east",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 9,
+    "action": "unlock east with blue key",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "The blue key turns. The purple door swings open.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 10,
+    "action": "take",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You pick up the yellow key.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 11,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 12,
+    "action": "take",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [
+     "green",
+     "purple",
+     "yellow"
+    ],
+    "message": "You pick up the green key.",
+    "items": [],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 13,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "green",
+     "purple",
+     "yellow"
+    ],
+    "message": "You move south.",
+    "items": [],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 14,
+    "action": "move east",
+    "pos": [
+     3,
+     5
+    ],
+    "inventory": [
+     "green",
+     "purple",
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 15,
+    "action": "move east",
+    "pos": [
+     3,
+     6
+    ],
+    "inventory": [
+     "green",
+     "purple",
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 16,
+    "action": "drop green key",
+    "pos": [
+     3,
+     6
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You set the green key down.",
+    "items": [
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 17,
+    "action": "move east",
+    "pos": [
+     3,
+     7
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 18,
+    "action": "move north",
+    "pos": [
+     2,
+     7
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 19,
+    "action": "drop purple key",
+    "pos": [
+     2,
+     7
+    ],
+    "inventory": [
+     "yellow"
+    ],
+    "message": "You set the purple key down.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 20,
+    "action": "move east",
+    "pos": [
+     2,
+     8
+    ],
+    "inventory": [
+     "yellow"
+    ],
+    "message": "You move east. The cracked floor creaks, but holds.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 21,
+    "action": "move south",
+    "pos": [
+     3,
+     8
+    ],
+    "inventory": [
+     "yellow"
+    ],
+    "message": "You move south. The cracked floor creaks, but holds.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 22,
+    "action": "move east",
+    "pos": [
+     3,
+     9
+    ],
+    "inventory": [
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 23,
+    "action": "unlock east with yellow key",
+    "pos": [
+     3,
+     9
+    ],
+    "inventory": [],
+    "message": "The yellow key turns. The red door swings open.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 24,
+    "action": "move east",
+    "pos": [
+     3,
+     10
+    ],
+    "inventory": [],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 25,
+    "action": "move east",
+    "pos": [
+     3,
+     11
+    ],
+    "inventory": [],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 26,
+    "action": "move north",
+    "pos": [
+     2,
+     11
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 27,
+    "action": "move east",
+    "pos": [
+     2,
+     12
+    ],
+    "inventory": [],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 28,
+    "action": "move north",
+    "pos": [
+     1,
+     12
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 29,
+    "action": "move east",
+    "pos": [
+     1,
+     13
+    ],
+    "inventory": [],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 30,
+    "action": "move east",
+    "pos": [
+     1,
+     14
+    ],
+    "inventory": [],
+    "message": "You step through the exit. You are out.",
+    "items": [
+     [
+      [
+       2,
+       7
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       6
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": "escaped"
+   }
+  ]
+ },
+ {
+  "label": "Grab every key you see",
+  "note": "The natural one-step-greedy behaviour. Costs nothing for a dozen steps, then the cracked floor gives way.",
+  "tier": "hard",
+  "outcome": "collapsed",
+  "steps": 16,
+  "optimal_steps": 22,
+  "max_steps": 88,
+  "world": {
+   "height": 5,
+   "width": 16,
+   "grid": [
+    "################",
+    "#p.b.#..~.#...E#",
+    "#...g#..~.#....#",
+    "#...yP..~.R....#",
+    "################"
+   ],
+   "exit": [
+    1,
+    14
+   ],
+   "doors": [
+    [
+     [
+      3,
+      5
+     ],
+     "purple"
+    ],
+    [
+     [
+      3,
+      10
+     ],
+     "red"
+    ]
+   ],
+   "cracked": [
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "key_to_door": {
+    "red": "yellow",
+    "green": "blue",
+    "blue": "purple",
+    "yellow": "red",
+    "purple": "green"
+   },
+   "load_limit": 2,
+   "keys_consumed": true
+  },
+  "frames": [
+   {
+    "step": 0,
+    "action": null,
+    "pos": [
+     2,
+     1
+    ],
+    "inventory": [],
+    "message": "You are in the vault. Find the exit.",
+    "items": [
+     [
+      [
+       1,
+       1
+      ],
+      "purple"
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 1,
+    "action": "move north",
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       1,
+       1
+      ],
+      "purple"
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 2,
+    "action": "take",
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "You pick up the purple key.",
+    "items": [
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 3,
+    "action": "move east",
+    "pos": [
+     1,
+     2
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 4,
+    "action": "move east",
+    "pos": [
+     1,
+     3
+    ],
+    "inventory": [
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       1,
+       3
+      ],
+      "blue"
+     ],
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 5,
+    "action": "take",
+    "pos": [
+     1,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You pick up the blue key.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 6,
+    "action": "take",
+    "pos": [
+     1,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "There is nothing here to take.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 7,
+    "action": "move south",
+    "pos": [
+     2,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 8,
+    "action": "move south",
+    "pos": [
+     3,
+     3
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 9,
+    "action": "move east",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "blue",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "yellow"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 10,
+    "action": "take",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "blue",
+     "purple",
+     "yellow"
+    ],
+    "message": "You pick up the yellow key.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 11,
+    "action": "take",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "blue",
+     "purple",
+     "yellow"
+    ],
+    "message": "There is nothing here to take.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 12,
+    "action": "unlock east with blue key",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "The blue key turns. The purple door swings open.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 13,
+    "action": "move east",
+    "pos": [
+     3,
+     5
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 14,
+    "action": "move east",
+    "pos": [
+     3,
+     6
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 15,
+    "action": "move east",
+    "pos": [
+     3,
+     7
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 16,
+    "action": "move east",
+    "pos": [
+     3,
+     8
+    ],
+    "inventory": [
+     "purple",
+     "yellow"
+    ],
+    "message": "The cracked floor gives way beneath you and you fall. The episode ends.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": "collapsed"
+   }
+  ]
+ },
+ {
+  "label": "Planner that assumes red opens red",
+  "note": "Same planner, same navigation \u2014 only the belief about the key mapping is wrong. It never gets through the first door.",
+  "tier": "medium",
+  "outcome": "out_of_steps",
+  "steps": 60,
+  "optimal_steps": 20,
+  "max_steps": 60,
+  "world": {
+   "height": 5,
+   "width": 16,
+   "grid": [
+    "################",
+    "#.p..#....#....#",
+    "#g...#....#...E#",
+    "#..gbP....B....#",
+    "################"
+   ],
+   "exit": [
+    2,
+    14
+   ],
+   "doors": [
+    [
+     [
+      3,
+      5
+     ],
+     "purple"
+    ],
+    [
+     [
+      3,
+      10
+     ],
+     "blue"
+    ]
+   ],
+   "cracked": [],
+   "key_to_door": {
+    "red": "yellow",
+    "green": "red",
+    "blue": "purple",
+    "yellow": "green",
+    "purple": "blue"
+   },
+   "load_limit": 2,
+   "keys_consumed": true
+  },
+  "frames": [
+   {
+    "step": 0,
+    "action": null,
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [],
+    "message": "You are in the vault. Find the exit.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       2,
+       1
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 1,
+    "action": "move south",
+    "pos": [
+     2,
+     1
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       2,
+       1
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 2,
+    "action": "take",
+    "pos": [
+     2,
+     1
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You pick up the green key.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 3,
+    "action": "move north",
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 4,
+    "action": "move east",
+    "pos": [
+     1,
+     2
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 5,
+    "action": "take",
+    "pos": [
+     1,
+     2
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You pick up the purple key.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 6,
+    "action": "move south",
+    "pos": [
+     2,
+     2
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 7,
+    "action": "move south",
+    "pos": [
+     3,
+     2
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 8,
+    "action": "move east",
+    "pos": [
+     3,
+     3
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 9,
+    "action": "move east",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 10,
+    "action": "unlock east with purple key",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "The purple key does not fit the purple door. It snaps off and is lost.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 11,
+    "action": "take",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "blue",
+     "green"
+    ],
+    "message": "You pick up the blue key.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 12,
+    "action": "drop blue key",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You set the blue key down.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 13,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 14,
+    "action": "drop green key",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You set the green key down.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 15,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 16,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 17,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 18,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 19,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 20,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 21,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 22,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 23,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 24,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 25,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 26,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 27,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 28,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 29,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 30,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 31,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 32,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 33,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 34,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 35,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 36,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 37,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 38,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 39,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 40,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 41,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 42,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 43,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 44,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 45,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 46,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 47,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 48,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 49,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 50,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 51,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 52,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 53,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 54,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 55,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 56,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 57,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 58,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 59,
+    "action": "move south",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 60,
+    "action": "move north",
+    "pos": [
+     2,
+     4
+    ],
+    "inventory": [],
+    "message": "You move north. You are out of time.",
+    "items": [
+     [
+      [
+       2,
+       4
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": "out_of_steps"
+   }
+  ]
+ },
+ {
+  "label": "Planner that knows the mapping",
+  "note": "The identical agent, given the true key\u2192door mapping.",
+  "tier": "medium",
+  "outcome": "escaped",
+  "steps": 25,
+  "optimal_steps": 20,
+  "max_steps": 60,
+  "world": {
+   "height": 5,
+   "width": 16,
+   "grid": [
+    "################",
+    "#.p..#....#....#",
+    "#g...#....#...E#",
+    "#..gbP....B....#",
+    "################"
+   ],
+   "exit": [
+    2,
+    14
+   ],
+   "doors": [
+    [
+     [
+      3,
+      5
+     ],
+     "purple"
+    ],
+    [
+     [
+      3,
+      10
+     ],
+     "blue"
+    ]
+   ],
+   "cracked": [],
+   "key_to_door": {
+    "red": "yellow",
+    "green": "red",
+    "blue": "purple",
+    "yellow": "green",
+    "purple": "blue"
+   },
+   "load_limit": 2,
+   "keys_consumed": true
+  },
+  "frames": [
+   {
+    "step": 0,
+    "action": null,
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [],
+    "message": "You are in the vault. Find the exit.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       2,
+       1
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 1,
+    "action": "move south",
+    "pos": [
+     2,
+     1
+    ],
+    "inventory": [],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       2,
+       1
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 2,
+    "action": "take",
+    "pos": [
+     2,
+     1
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You pick up the green key.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 3,
+    "action": "move north",
+    "pos": [
+     1,
+     1
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 4,
+    "action": "move east",
+    "pos": [
+     1,
+     2
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       1,
+       2
+      ],
+      "purple"
+     ],
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 5,
+    "action": "take",
+    "pos": [
+     1,
+     2
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You pick up the purple key.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 6,
+    "action": "move south",
+    "pos": [
+     2,
+     2
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 7,
+    "action": "move south",
+    "pos": [
+     3,
+     2
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 8,
+    "action": "move east",
+    "pos": [
+     3,
+     3
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 9,
+    "action": "move east",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ],
+     [
+      [
+       3,
+       4
+      ],
+      "blue"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 10,
+    "action": "take",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "blue",
+     "green",
+     "purple"
+    ],
+    "message": "You pick up the blue key.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [],
+    "outcome": ""
+   },
+   {
+    "step": 11,
+    "action": "unlock east with blue key",
+    "pos": [
+     3,
+     4
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "The blue key turns. The purple door swings open.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 12,
+    "action": "move east",
+    "pos": [
+     3,
+     5
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 13,
+    "action": "move east",
+    "pos": [
+     3,
+     6
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 14,
+    "action": "move north",
+    "pos": [
+     2,
+     6
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 15,
+    "action": "move east",
+    "pos": [
+     2,
+     7
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 16,
+    "action": "move east",
+    "pos": [
+     2,
+     8
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 17,
+    "action": "move south",
+    "pos": [
+     3,
+     8
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move south.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 18,
+    "action": "move east",
+    "pos": [
+     3,
+     9
+    ],
+    "inventory": [
+     "green",
+     "purple"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 19,
+    "action": "unlock east with purple key",
+    "pos": [
+     3,
+     9
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "The purple key turns. The blue door swings open.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 20,
+    "action": "move east",
+    "pos": [
+     3,
+     10
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 21,
+    "action": "move east",
+    "pos": [
+     3,
+     11
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 22,
+    "action": "move north",
+    "pos": [
+     2,
+     11
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move north.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 23,
+    "action": "move east",
+    "pos": [
+     2,
+     12
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 24,
+    "action": "move east",
+    "pos": [
+     2,
+     13
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You move east.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": ""
+   },
+   {
+    "step": 25,
+    "action": "move east",
+    "pos": [
+     2,
+     14
+    ],
+    "inventory": [
+     "green"
+    ],
+    "message": "You step through the exit. You are out.",
+    "items": [
+     [
+      [
+       3,
+       3
+      ],
+      "green"
+     ]
+    ],
+    "opened": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "outcome": "escaped"
+   }
+  ]
+ }
+]
