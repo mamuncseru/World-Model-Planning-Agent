@@ -1,0 +1,206 @@
+{
+ "n_samples": 377,
+ "n_worlds": 60,
+ "event_order": [
+  "moved",
+  "blocked_wall",
+  "blocked_door",
+  "took_key",
+  "dropped_key",
+  "unlock_success",
+  "unlock_failed",
+  "collapsed",
+  "escaped"
+ ],
+ "rows": [
+  {
+   "label": "static (predicts nothing changes)",
+   "group": "floor",
+   "exact": 0.10344827586206896,
+   "position": 0.7427055702917772,
+   "inventory": 0.6604774535809018,
+   "event": 0.10610079575596817,
+   "seconds": 0.0013093948364257812
+  },
+  {
+   "label": "hand-coded prior",
+   "group": "floor",
+   "exact": 0.8196286472148541,
+   "position": 1.0,
+   "inventory": 0.8726790450928382,
+   "event": 0.8673740053050398,
+   "seconds": 0.001352071762084961
+  },
+  {
+   "label": "1.5B \u00b7 grid",
+   "group": "monolithic",
+   "exact": 0.058355437665782495,
+   "position": 0.5517241379310345,
+   "inventory": 0.4907161803713528,
+   "event": 0.29442970822281167,
+   "seconds": 27.09437108039856
+  },
+  {
+   "label": "7B \u00b7 grid",
+   "group": "monolithic",
+   "exact": 0.2546419098143236,
+   "position": 0.5358090185676393,
+   "inventory": 0.7453580901856764,
+   "event": 0.46153846153846156,
+   "seconds": 67.41552758216858
+  },
+  {
+   "label": "7B \u00b7 relational",
+   "group": "monolithic",
+   "exact": 0.41379310344827586,
+   "position": 0.7294429708222812,
+   "inventory": 0.7771883289124668,
+   "event": 0.6525198938992043,
+   "seconds": 59.4393584728241
+  },
+  {
+   "label": "7B \u00b7 coordinates",
+   "group": "monolithic",
+   "exact": 0.3687002652519894,
+   "position": 0.6710875331564987,
+   "inventory": 0.7745358090185677,
+   "event": 0.6684350132625995,
+   "seconds": 64.36832523345947
+  },
+  {
+   "label": "14B \u00b7 grid",
+   "group": "monolithic",
+   "exact": 0.246684350132626,
+   "position": 0.7214854111405835,
+   "inventory": 0.6445623342175066,
+   "event": 0.4960212201591512,
+   "seconds": 139.37610340118408
+  },
+  {
+   "label": "14B \u00b7 coordinates",
+   "group": "monolithic",
+   "exact": 0.5782493368700266,
+   "position": 0.8726790450928382,
+   "inventory": 0.7559681697612732,
+   "event": 0.7480106100795756,
+   "seconds": 128.76827764511108
+  },
+  {
+   "label": "14B \u00b7 coordinates, told the rules",
+   "group": "monolithic",
+   "exact": 0.6870026525198939,
+   "position": 0.8779840848806366,
+   "inventory": 0.8461538461538461,
+   "event": 0.7824933687002652,
+   "seconds": 146.4068319797516
+  },
+  {
+   "label": "14B \u00b7 factored",
+   "group": "factored",
+   "exact": 0.843501326259947,
+   "position": 1.0,
+   "inventory": 0.9151193633952255,
+   "event": 0.8938992042440318,
+   "seconds": 36.56565451622009
+  },
+  {
+   "label": "7B \u00b7 factored",
+   "group": "factored",
+   "exact": 0.8647214854111406,
+   "position": 1.0,
+   "inventory": 0.8726790450928382,
+   "event": 0.9124668435013262,
+   "seconds": 19.41145658493042
+  },
+  {
+   "label": "7B \u00b7 factored, told the rules",
+   "group": "factored",
+   "exact": 0.9840848806366048,
+   "position": 1.0,
+   "inventory": 1.0,
+   "event": 0.9920424403183024,
+   "seconds": 18.410709381103516
+  },
+  {
+   "label": "oracle rules (ceiling)",
+   "group": "ceiling",
+   "exact": 0.9920424403183024,
+   "position": 1.0,
+   "inventory": 1.0,
+   "event": 1.0,
+   "seconds": 0.0014235973358154297
+  }
+ ],
+ "events": [
+  {
+   "label": "hand-coded prior",
+   "values": [
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    0.975,
+    0.4,
+    0.4,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "label": "7B \u00b7 relational",
+   "values": [
+    0.175,
+    0.7,
+    0.2,
+    0.9,
+    0.85,
+    0.0,
+    0.325,
+    0.0,
+    0.75
+   ]
+  },
+  {
+   "label": "7B \u00b7 factored",
+   "values": [
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    0.975,
+    0.4,
+    0.4,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "label": "7B \u00b7 factored, told",
+   "values": [
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    0.975,
+    0.925,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "label": "oracle (ceiling)",
+   "values": [
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1694 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An LLM used as a learned dynamics model for receding-horizon planning in a partially observable text gridworld, benchmarked at matched compute.">
+      
+      
+      
+        <link rel="canonical" href="https://mamuncseru.github.io/World-Model-Planning-Agent/results/">
+      
+      
+        <link rel="prev" href="../guides/cluster/">
+      
+      
+        <link rel="next" href="../roadmap/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Results - World Model Planning Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#results" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="World Model Planning Agent" class="md-header__button md-logo" aria-label="World Model Planning Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            World Model Planning Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mamuncseru/World-Model-Planning-Agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mamuncseru/World-Model-Planning-Agent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../end-to-end/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  End-to-End Guide
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tutorials/" class="md-tabs__link">
+          
+  
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../concepts/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Concepts
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/new-predictor/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/mamuncseru/World-Model-Planning-Agent" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Source ↗
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="World Model Planning Agent" class="md-nav__button md-logo" aria-label="World Model Planning Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    World Model Planning Agent
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mamuncseru/World-Model-Planning-Agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mamuncseru/World-Model-Planning-Agent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-End Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/vault-domain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · Meet the vault domain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/world-model-probe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 · Running the world-model probe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/planning-in-imagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 · Planning in imagination
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/rule-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 · Learning rules from experience
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/new-predictor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding a rule predictor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running on a GPU cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-0b-one-step-transition-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0b: one-step transition probe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 0b: one-step transition probe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#per-event-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-event breakdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-0a-environment-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0a: environment validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-planner-validation-by-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: planner validation by tier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4: planner validation by tier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnosing-hard-beam-horizon-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnosing hard: beam × horizon sweep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/mamuncseru/World-Model-Planning-Agent" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source ↗
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-0b-one-step-transition-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0b: one-step transition probe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 0b: one-step transition probe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#per-event-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-event breakdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-0a-environment-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 0a: environment validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-planner-validation-by-tier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: planner validation by tier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4: planner validation by tier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnosing-hard-beam-horizon-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnosing hard: beam × horizon sweep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h1>
+<p>Every number below comes from a committed JSON file: <code>runs/probe_*.json</code> for
+the Phase 0b GPU probe (377 stratified transitions across 60 worlds on one
+A40), and <code>docs/data/{planner,sweep}.json</code> for the Phase 4 planner validation
+runs (12 worlds per tier on CPU).</p>
+<div class="ag-verdict">
+<p><strong>Current finding.</strong> Monolithic LLM world models fail at coordinate
+bookkeeping and lose to a hard-coded prior (0.414–0.687 vs. 0.820). Factoring
+out the observable bookkeeping puts <strong><code>Qwen2.5-7B-Instruct</code> at 0.865 cold and
+0.984 when informed</strong> — beating 14B at half the wall clock and cutting LLM
+calls by nearly 4×. In the Phase 4 planner, identical navigation with oracle
+vs. prior beliefs scores <strong>1.00 vs. 0.00 on <code>medium</code></strong>, while <code>hard</code> remains an
+open value-function bottleneck (0.17 even with oracle rules).</p>
+</div>
+<hr />
+<h2 id="phase-0b-one-step-transition-probe">Phase 0b: one-step transition probe<a class="headerlink" href="#phase-0b-one-step-transition-probe" title="Permanent link">&para;</a></h2>
+<p>377 stratified transitions drawn from 60 worlds (20 per tier, capped at 40 per
+event class), scored against ground truth. All LLM rows use
+<code>Qwen2.5-*-Instruct</code>; monolithic variants make 377 LLM calls (~167K–211K
+tokens) while factored variants make 97 calls (~16K–20K tokens). <code>exact</code>
+requires position, inventory, event, and <code>done</code> to all match. <code>told</code>
+(<code>informed</code>) supplies the world's hidden rules in the prompt to measure the
+ceiling on what any learning algorithm could reach.</p>
+<p><img alt="Exact-match accuracy across all probe variants" src="../assets/figures/probe-exact.png#only-light" />
+<img alt="Exact-match accuracy across all probe variants" src="../assets/figures/probe-exact-dark.png#only-dark" /></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Exact</th>
+<th>Pos</th>
+<th><code>collapsed</code></th>
+<th><code>unlock_ok</code></th>
+<th>Sec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static (no change)</td>
+<td>0.103</td>
+<td>0.743</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><strong>hand-coded prior</strong></td>
+<td><strong>0.820</strong></td>
+<td>1.000</td>
+<td>0.00</td>
+<td>0.40</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><em>factored + oracle</em></td>
+<td><em>0.992</em></td>
+<td><em>1.000</em></td>
+<td><em>1.00</em></td>
+<td><em>1.00</em></td>
+<td><em>0.0</em></td>
+</tr>
+<tr>
+<td>1.5B, grid, cold</td>
+<td>0.058</td>
+<td>0.552</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>27.1</td>
+</tr>
+<tr>
+<td>7B, grid, cold</td>
+<td>0.255</td>
+<td>0.536</td>
+<td>0.00</td>
+<td>0.05</td>
+<td>67.4</td>
+</tr>
+<tr>
+<td>7B, coords, cold</td>
+<td>0.369</td>
+<td>0.671</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>64.4</td>
+</tr>
+<tr>
+<td>7B, relational, cold</td>
+<td>0.414</td>
+<td>0.729</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>59.4</td>
+</tr>
+<tr>
+<td>14B, grid, cold</td>
+<td>0.247</td>
+<td>0.721</td>
+<td>0.00</td>
+<td>0.18</td>
+<td>139.4</td>
+</tr>
+<tr>
+<td>14B, coords, cold</td>
+<td>0.578</td>
+<td>0.873</td>
+<td>1.00</td>
+<td>0.03</td>
+<td>128.8</td>
+</tr>
+<tr>
+<td>14B, coords, <em>told</em></td>
+<td>0.687</td>
+<td>0.878</td>
+<td>1.00</td>
+<td>0.68</td>
+<td>146.4</td>
+</tr>
+<tr>
+<td>14B, factored, cold</td>
+<td>0.844</td>
+<td>1.000</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>36.6</td>
+</tr>
+<tr>
+<td>14B, factored, <em>told</em></td>
+<td>0.958</td>
+<td>1.000</td>
+<td>1.00</td>
+<td>0.68</td>
+<td>36.0</td>
+</tr>
+<tr>
+<td><strong>7B, factored, cold</strong></td>
+<td><strong>0.865</strong></td>
+<td>1.000</td>
+<td>1.00</td>
+<td>0.40</td>
+<td><strong>19.4</strong></td>
+</tr>
+<tr>
+<td><strong>7B, factored, <em>told</em></strong></td>
+<td><strong>0.984</strong></td>
+<td>1.000</td>
+<td>1.00</td>
+<td>0.93</td>
+<td><strong>18.4</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="per-event-breakdown">Per-event breakdown<a class="headerlink" href="#per-event-breakdown" title="Permanent link">&para;</a></h3>
+<p><img alt="Per-event exact-match heatmap" src="../assets/figures/probe-events.png#only-light" />
+<img alt="Per-event exact-match heatmap" src="../assets/figures/probe-events-dark.png#only-dark" /></p>
+<p>Four things fall out of the probe:</p>
+<ol>
+<li><strong>Monolithic LLMs fail on bookkeeping, not rules.</strong> <code>Qwen2.5-7B</code>
+   (relational) got <code>moved</code> right 17.5% of the time while getting <code>took_key</code>
+   (0.90) and <code>dropped_key</code> (0.85) mostly right. Handing it explicit
+   coordinates moved <code>moved</code> only to 23%.</li>
+<li><strong>Factoring fixes accuracy and cuts spend 10× in tokens.</strong> Consulting the
+   LLM only on <code>UnlockQuery</code> and <code>FloorQuery</code> drops calls from 377 to 97 and
+   tokens from ~167K–209K to ~16K–20K, cutting wall clock from 59 s to 19 s.</li>
+<li><strong>7B beats 14B once the question is binary.</strong> Cold, 14B leans toward
+   "key does not fit" (<code>unlock_fail = 0.60</code>, <code>unlock_ok = 0.00</code>), whereas 7B
+   reaches 0.865 cold and 0.984 informed at half the latency.</li>
+<li><strong>Learning headroom is sharply defined.</strong> Cold, factored 7B already gets
+   <code>collapsed</code> right (1.00 vs. prior 0.00) and sits at prior level on unlocks
+   (0.40). Learning the key mapping is worth <strong>0.865 → 0.984</strong>.</li>
+</ol>
+<hr />
+<h2 id="phase-0a-environment-validation">Phase 0a: environment validation<a class="headerlink" href="#phase-0a-environment-validation" title="Permanent link">&para;</a></h2>
+<p>540 worlds (3 tiers × 3 splits × 60 seeds) generated, solved by
+<code>shortest_solution</code>, and replayed through <code>transition()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Optimal steps (min / median / max)</th>
+<th>Median <code>max_steps</code></th>
+<th>Unsolvable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>easy</code></td>
+<td>18 / 21 / 25</td>
+<td>53</td>
+<td>0 / 180</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td>17 / 21 / 25</td>
+<td>64</td>
+<td>0 / 180</td>
+</tr>
+<tr>
+<td><code>hard</code></td>
+<td>18 / 22 / 25</td>
+<td>87</td>
+<td>0 / 180</td>
+</tr>
+</tbody>
+</table>
+<p>Optimal path length is flat across tiers (median 21–22), so tier differences
+measure hidden dynamics rather than distance.</p>
+<hr />
+<h2 id="phase-4-planner-validation-by-tier">Phase 4: planner validation by tier<a class="headerlink" href="#phase-4-planner-validation-by-tier" title="Permanent link">&para;</a></h2>
+<p>From <code>docs/data/planner.json</code>: 12 validation worlds per tier
+(<code>SPLIT_SEEDS["val"][:12]</code>), <code>PlannerAgent(beam=5, horizon=4)</code>. Collapse death
+rate was <code>0.00</code> across all rows.</p>
+<p><img alt="Planner success rate by tier" src="../assets/figures/planner-tiers.png#only-light" />
+<img alt="Planner success rate by tier" src="../assets/figures/planner-tiers-dark.png#only-dark" /></p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Agent</th>
+<th>Success</th>
+<th>Timeout</th>
+<th>Wasted</th>
+<th>Steps (opt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>easy</code></td>
+<td>oracle rules</td>
+<td>0.92</td>
+<td>0.08</td>
+<td>0.00</td>
+<td>26.8 (21.6)</td>
+</tr>
+<tr>
+<td><code>easy</code></td>
+<td>prior rules</td>
+<td>0.92</td>
+<td>0.08</td>
+<td>0.00</td>
+<td>26.8 (21.6)</td>
+</tr>
+<tr>
+<td><code>easy</code></td>
+<td>random</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.00</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td><strong>oracle rules</strong></td>
+<td><strong>1.00</strong></td>
+<td>0.00</td>
+<td>0.00</td>
+<td>27.8 (21.8)</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td>prior rules</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.50</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td>random</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.08</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>hard</code></td>
+<td>oracle rules</td>
+<td>0.17</td>
+<td>0.83</td>
+<td>0.00</td>
+<td>28.0 (22.2)</td>
+</tr>
+<tr>
+<td><code>hard</code></td>
+<td>prior rules</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.25</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>hard</code></td>
+<td>random</td>
+<td>0.00</td>
+<td>1.00</td>
+<td>0.25</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>On <code>medium</code>, identical navigation with oracle vs. prior beliefs separates
+<strong>1.00 from 0.00</strong>. On <code>easy</code>, oracle and prior tie at 0.92 as the negative
+control requires.</p>
+<h3 id="diagnosing-hard-beam-horizon-sweep">Diagnosing <code>hard</code>: beam × horizon sweep<a class="headerlink" href="#diagnosing-hard-beam-horizon-sweep" title="Permanent link">&para;</a></h3>
+<p>From <code>docs/data/sweep.json</code>: 12 <code>hard</code> validation worlds with oracle rules.</p>
+<p><img alt="Beam and horizon sweep on the hard tier" src="../assets/figures/sweep-horizon.png#only-light" />
+<img alt="Beam and horizon sweep on the hard tier" src="../assets/figures/sweep-horizon-dark.png#only-dark" /></p>
+<table>
+<thead>
+<tr>
+<th>Beam</th>
+<th>Horizon</th>
+<th>Success rate</th>
+<th>Mean expansions / ep</th>
+<th>Wall clock (12 worlds)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>0.17</td>
+<td>6,535</td>
+<td>2.7 s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>0.17</td>
+<td>10,809</td>
+<td>4.4 s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8</td>
+<td>0.17</td>
+<td>15,025</td>
+<td>6.1 s</td>
+</tr>
+<tr>
+<td>10</td>
+<td>4</td>
+<td>0.25</td>
+<td>9,696</td>
+<td>4.2 s</td>
+</tr>
+<tr>
+<td>10</td>
+<td>6</td>
+<td>0.25</td>
+<td>18,308</td>
+<td>7.5 s</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8</td>
+<td>0.25</td>
+<td>26,092</td>
+<td>10.6 s</td>
+</tr>
+</tbody>
+</table>
+<p>Raising horizon from 4 to 8 changes success rate by <strong>0.00</strong> at both beam
+widths. The remaining <code>hard</code> failures are timeouts (0.00 death rate) caused by
+the value function losing its gradient, not short-sighted search.</p>
+<hr />
+<h2 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The derivable half of the world model is hand-written for <code>vault</code>.</strong> The
+  project measures planning against a model whose <em>hidden rules</em> are learned,
+  not end-to-end dynamics learning from raw text.</li>
+<li><strong>The planner's navigation heuristic is hand-written too.</strong> It is shared
+  unchanged across all planner variants so model comparisons stay like-for-like,
+  and the oracle row separates planner error from model error.</li>
+<li><strong><code>hard</code> is not yet solved even with oracle rules (0.17).</strong> Until that gap
+  closes, <code>hard</code> cannot carry a claim about planning versus reacting.</li>
+<li><strong>ReAct baselines and the held-out <code>test</code> benchmark are not yet run.</strong> All
+  planner numbers above are on the <code>val</code> split.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../guides/cluster/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Running on a GPU cluster">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Running on a GPU cluster
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../roadmap/" class="md-footer__link md-footer__link--next" aria-label="Next: Roadmap">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Roadmap
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Research project · work in progress
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mamuncseru/World-Model-Planning-Agent" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

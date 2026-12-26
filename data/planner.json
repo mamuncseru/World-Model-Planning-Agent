@@ -1,0 +1,161 @@
+{
+ "n_worlds": 12,
+ "split": "val",
+ "tiers": [
+  "easy",
+  "medium",
+  "hard"
+ ],
+ "results": {
+  "easy": {
+   "planner + oracle rules": {
+    "episodes": 12,
+    "success_rate": 0.9166666666666666,
+    "died_rate": 0.0,
+    "timeout_rate": 0.08333333333333333,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 26.818181818181817,
+    "excess_steps_mean_on_success": 5.2727272727272725,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.583333333333332
+   },
+   "planner + prior rules": {
+    "episodes": 12,
+    "success_rate": 0.9166666666666666,
+    "died_rate": 0.0,
+    "timeout_rate": 0.08333333333333333,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 26.818181818181817,
+    "excess_steps_mean_on_success": 5.2727272727272725,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.583333333333332
+   },
+   "random": {
+    "episodes": 12,
+    "success_rate": 0.0,
+    "died_rate": 0.0,
+    "timeout_rate": 1.0,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": null,
+    "excess_steps_mean_on_success": null,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.583333333333332
+   },
+   "optimal plan": {
+    "episodes": 12,
+    "success_rate": 1.0,
+    "died_rate": 0.0,
+    "timeout_rate": 0.0,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 21.583333333333332,
+    "excess_steps_mean_on_success": 0.0,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.583333333333332
+   }
+  },
+  "medium": {
+   "planner + oracle rules": {
+    "episodes": 12,
+    "success_rate": 1.0,
+    "died_rate": 0.0,
+    "timeout_rate": 0.0,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 27.75,
+    "excess_steps_mean_on_success": 5.916666666666667,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.833333333333332
+   },
+   "planner + prior rules": {
+    "episodes": 12,
+    "success_rate": 0.0,
+    "died_rate": 0.0,
+    "timeout_rate": 1.0,
+    "keys_wasted_per_episode": 0.5,
+    "steps_mean_on_success": null,
+    "excess_steps_mean_on_success": null,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.833333333333332
+   },
+   "random": {
+    "episodes": 12,
+    "success_rate": 0.0,
+    "died_rate": 0.0,
+    "timeout_rate": 1.0,
+    "keys_wasted_per_episode": 0.08333333333333333,
+    "steps_mean_on_success": null,
+    "excess_steps_mean_on_success": null,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.833333333333332
+   },
+   "optimal plan": {
+    "episodes": 12,
+    "success_rate": 1.0,
+    "died_rate": 0.0,
+    "timeout_rate": 0.0,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 21.833333333333332,
+    "excess_steps_mean_on_success": 0.0,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 21.833333333333332
+   }
+  },
+  "hard": {
+   "planner + oracle rules": {
+    "episodes": 12,
+    "success_rate": 0.16666666666666666,
+    "died_rate": 0.0,
+    "timeout_rate": 0.8333333333333334,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 28.0,
+    "excess_steps_mean_on_success": 6.0,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 22.166666666666668
+   },
+   "planner + prior rules": {
+    "episodes": 12,
+    "success_rate": 0.0,
+    "died_rate": 0.0,
+    "timeout_rate": 1.0,
+    "keys_wasted_per_episode": 0.25,
+    "steps_mean_on_success": null,
+    "excess_steps_mean_on_success": null,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 22.166666666666668
+   },
+   "random": {
+    "episodes": 12,
+    "success_rate": 0.0,
+    "died_rate": 0.0,
+    "timeout_rate": 1.0,
+    "keys_wasted_per_episode": 0.25,
+    "steps_mean_on_success": null,
+    "excess_steps_mean_on_success": null,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 22.166666666666668
+   },
+   "optimal plan": {
+    "episodes": 12,
+    "success_rate": 1.0,
+    "died_rate": 0.0,
+    "timeout_rate": 0.0,
+    "keys_wasted_per_episode": 0.0,
+    "steps_mean_on_success": 22.166666666666668,
+    "excess_steps_mean_on_success": 0.0,
+    "llm_calls_per_episode": 0.0,
+    "llm_tokens_per_episode": 0.0,
+    "optimal_steps_mean": 22.166666666666668
+   }
+  }
+ }
+}
